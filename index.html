@@ -1,0 +1,1710 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFF9F1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="우리 집 냉장고">
+<meta name="description" content="집에 있는 재료를 체크하고, 지금 바로 만들 수 있는 요리를 골라 주는 냉장고 보드">
+<title>우리 집 냉장고 보드</title>
+<style>
+  :root{
+    --bg:#FFFBF4;
+    --bg-deep:#F5EADA;
+    --card:#FFFFFF;
+    --ink:#42382F;
+    --ink-2:#7C6D5F;
+    --ink-3:#AB9B89;
+    --line:#F5EADC;
+    --line-2:#EBDCC9;
+    --accent:#F0937B;
+    --accent-soft:#FFEDE7;
+    --accent-deep:#BE5F45;
+    --green:#4FBE86;
+    --green-soft:#E7F8EF;
+    --green-deep:#2C8F5D;
+    --z-fridge:#6FCDBC;
+    --z-fridge-soft:#E6F8F4;
+    --z-fridge-deep:#2A9484;
+    --z-freezer:#8CC3F2;
+    --z-freezer-soft:#E9F3FE;
+    --z-freezer-deep:#3F7FC7;
+    --z-kimchi:#FFAB98;
+    --z-kimchi-soft:#FFEDE7;
+    --z-kimchi-deep:#D2644B;
+    --z-room:#F1C34C;
+    --z-room-soft:#FFF5D3;
+    --z-room-deep:#A87E1C;
+    --shadow:0 2px 0 rgba(203,175,141,.16), 0 14px 26px -22px rgba(120,88,55,.55);
+    --shadow-sm:0 2px 0 rgba(203,175,141,.14), 0 8px 16px -16px rgba(120,88,55,.5);
+    --safe-t:env(safe-area-inset-top,0px);
+    --safe-b:env(safe-area-inset-bottom,0px);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:
+      radial-gradient(circle at 9px 9px, rgba(233,190,148,.28) 1.5px, transparent 1.6px) 0 0/22px 22px,
+      linear-gradient(180deg,#F9EFE3 0%,#F4E8D7 100%);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",system-ui,sans-serif;
+    font-size:16px;
+    line-height:1.5;
+    letter-spacing:-.011em;
+    -webkit-font-smoothing:antialiased;
+  }
+  button{font:inherit;color:inherit;letter-spacing:inherit}
+  .app{
+    max-width:430px;
+    margin:0 auto;
+    min-height:100vh;
+    min-height:100dvh;
+    background:
+      radial-gradient(circle at 13px 13px, rgba(255,214,178,.20) 1.3px, transparent 1.4px) 0 0/20px 20px,
+      linear-gradient(180deg,#FFFCF7 0%,#FFF9F1 46%,#FFF4E9 100%);
+    box-shadow:0 0 70px rgba(120,88,55,.16);
+    position:relative;
+    overflow-x:hidden;
+  }
+
+  /* ---------- 상단 바 ---------- */
+  .appbar{
+    position:sticky;top:0;z-index:20;
+    padding:calc(var(--safe-t) + 13px) 16px 0;
+    background:linear-gradient(180deg,rgba(255,252,247,.99) 0%,rgba(255,250,243,.96) 66%,rgba(255,249,240,.80) 100%);
+    -webkit-backdrop-filter:saturate(1.3) blur(14px);
+    backdrop-filter:saturate(1.3) blur(14px);
+    border-bottom:1.5px dashed #F0DFC9;
+  }
+  .bartop{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+  h1{
+    margin:0;font-size:19px;font-weight:800;letter-spacing:-.04em;line-height:1.25;
+    display:flex;align-items:center;gap:8px;
+  }
+  h1 .h1-emoji{
+    display:inline-grid;place-items:center;flex:0 0 auto;
+    width:34px;height:34px;border-radius:13px;font-size:18px;line-height:1;
+    background:linear-gradient(160deg,#EEFCF8,#D8F2EA);
+    box-shadow:inset 0 1px 0 #fff, 0 2px 0 #C5E8DE;
+    transform:rotate(-7deg);
+  }
+  .sub{margin:6px 0 0;font-size:12px;color:#9C8C7A;font-variant-numeric:tabular-nums}
+  .sub b{color:#4E4237;font-weight:800}
+  .meter{
+    height:8px;border-radius:99px;background:#F2E6D6;overflow:hidden;margin:10px 0 0;
+    box-shadow:inset 0 1px 2px rgba(170,140,105,.20);
+  }
+  .meter i{
+    display:block;height:100%;width:100%;border-radius:99px;
+    background:repeating-linear-gradient(135deg,#84DCC6 0 7px,#6FD2B9 7px 14px);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.65);
+    transition:width .35s ease;
+  }
+  .tabs{
+    display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;
+    margin:12px -16px 0;padding:0 16px 12px;
+    -webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 26px),transparent 100%);
+    mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 26px),transparent 100%);
+  }
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{
+    flex:0 0 auto;display:flex;align-items:center;gap:5px;
+    height:37px;padding:0 13px;border-radius:14px;
+    border:1.5px solid var(--line-2);
+    background:linear-gradient(180deg,#FFFFFF,#FFFAF2);
+    box-shadow:0 2px 0 rgba(203,175,141,.22), inset 0 1px 0 #fff;
+    font-size:13px;font-weight:700;color:#6E6153;white-space:nowrap;
+    transition:transform .12s ease,box-shadow .12s ease,background .16s ease,color .16s ease,border-color .16s ease;
+  }
+  .tab .tnum{
+    font-size:10.5px;font-weight:800;color:#A08C77;font-variant-numeric:tabular-nums;
+    background:#FBF0E1;border-radius:99px;padding:1px 6px;line-height:1.5;
+  }
+  .tab.on{
+    background:linear-gradient(180deg,#FFF7F0,#FFEBDD);
+    border-color:#F6CDB8;color:#B85C41;
+    box-shadow:0 2px 0 #F0C3AC, inset 0 1px 0 #fff;
+  }
+  .tab.on .tnum{background:#FFF6EF;color:#B86246}
+  .tab[data-tab="all"].on{
+    background:linear-gradient(180deg,#FFF9EC,#FFF0CF);
+    border-color:#F5DDA6;color:#9A7118;box-shadow:0 2px 0 #EFD79F, inset 0 1px 0 #fff;
+  }
+  .tab[data-tab="all"].on .tnum{background:#FFF9E9;color:#9A7118}
+  .tab[data-tab="fridge"].on{
+    background:linear-gradient(180deg,#F1FCFA,#DDF6F0);
+    border-color:#B9E7DC;color:var(--z-fridge-deep);box-shadow:0 2px 0 #AEDFD4, inset 0 1px 0 #fff;
+  }
+  .tab[data-tab="fridge"].on .tnum{background:#F2FDFA;color:var(--z-fridge-deep)}
+  .tab[data-tab="freezer"].on{
+    background:linear-gradient(180deg,#F3F9FF,#E1EFFD);
+    border-color:#BEDCF7;color:var(--z-freezer-deep);box-shadow:0 2px 0 #B2D3F2, inset 0 1px 0 #fff;
+  }
+  .tab[data-tab="freezer"].on .tnum{background:#F4FAFF;color:var(--z-freezer-deep)}
+  .tab[data-tab="kimchi"].on{
+    background:linear-gradient(180deg,#FFF6F2,#FFE7DE);
+    border-color:#FBCDBE;color:var(--z-kimchi-deep);box-shadow:0 2px 0 #F6C3B1, inset 0 1px 0 #fff;
+  }
+  .tab[data-tab="kimchi"].on .tnum{background:#FFF7F3;color:var(--z-kimchi-deep)}
+  .tab[data-tab="room"].on{
+    background:linear-gradient(180deg,#FFFBEC,#FFF0C6);
+    border-color:#F6DE9D;color:var(--z-room-deep);box-shadow:0 2px 0 #EFD693, inset 0 1px 0 #fff;
+  }
+  .tab[data-tab="room"].on .tnum{background:#FFFBEC;color:var(--z-room-deep)}
+  .tab[data-tab="cook"].on{
+    background:linear-gradient(180deg,#FFF3F7,#FFE3ED);
+    border-color:#F8C4D6;color:#C24F74;box-shadow:0 2px 0 #F3B9CE, inset 0 1px 0 #fff;
+  }
+  .tab:active{transform:translateY(2px);box-shadow:none}
+
+  /* ---------- 본문 ---------- */
+  main{padding:15px 16px calc(104px + var(--safe-b))}
+  section{margin-bottom:16px}
+  .card{
+    background:linear-gradient(180deg,#FFFFFF,#FFFDF9);
+    border:1.5px solid var(--line);border-radius:20px;
+    box-shadow:var(--shadow);overflow:hidden;
+  }
+  .sect-h{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    margin:0 2px 9px;
+  }
+  .sect-h h2{margin:0;font-size:15px;font-weight:800;letter-spacing:-.03em;display:flex;align-items:center;gap:5px}
+  .sect-h .more{background:none;border:0;padding:6px 2px;font-size:12.5px;font-weight:700;color:var(--accent-deep);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px}
+
+  /* ---------- 요약 히어로 ---------- */
+  .hero{
+    position:relative;overflow:hidden;
+    background:
+      radial-gradient(120% 100% at 100% 0%, #FFF0DF 0%, #FFF8EF 46%, #FFFDFA 100%);
+    border:1.5px solid #FBE7D2;border-radius:26px;padding:18px 18px 16px;
+    box-shadow:0 2px 0 #F7E3CE, 0 18px 30px -26px rgba(170,120,70,.7);
+  }
+  .hero .mascot{
+    position:absolute;right:-8px;bottom:-26px;font-size:58px;line-height:1;
+    opacity:.11;transform:rotate(-9deg);pointer-events:none;
+  }
+  .hero-row{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;position:relative;z-index:1}
+  .bignum{display:flex;align-items:baseline;gap:5px;line-height:1}
+  .bignum strong{
+    font-size:42px;font-weight:800;letter-spacing:-.05em;font-variant-numeric:tabular-nums;
+    color:#3B3128;text-shadow:0 2px 0 #F6E6D4;
+  }
+  .bignum span{font-size:13.5px;font-weight:700;color:#8B7B69;padding-bottom:3px}
+  .hero-tags{display:flex;flex-direction:column;align-items:flex-end;gap:5px;padding-top:4px}
+  .tag{
+    font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:99px;
+    background:#fff;border:1.5px solid #F2E4D2;color:#8A7A66;
+    box-shadow:0 1px 0 #F3E5D5;font-variant-numeric:tabular-nums;white-space:nowrap;
+  }
+  .tag.on{background:linear-gradient(180deg,#FFF3EE,#FFE7DE);border-color:#F9D2C3;color:#BE6048;box-shadow:0 1px 0 #F6D5C7}
+  .segbar{display:flex;gap:3px;height:10px;margin:14px 0 0;position:relative;z-index:1}
+  .segbar i{display:block;height:100%;border-radius:99px;min-width:4px;transition:flex-grow .3s ease;box-shadow:inset 0 1px 0 rgba(255,255,255,.55)}
+  .segbar i:first-child{border-radius:99px 4px 4px 99px}
+  .segbar i:last-child{border-radius:4px 99px 99px 4px}
+  .legend{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;margin:12px 0 0;padding:0;position:relative;z-index:1}
+  .legend li{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:#7C7064;font-variant-numeric:tabular-nums}
+  .legend .dot{width:9px;height:9px;border-radius:50%;flex:0 0 auto;box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
+  .legend b{margin-left:auto;font-weight:800;color:#5C5148}
+
+  /* ---------- 구역 카드 (자석 카드) ---------- */
+  .zonegrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+  .zonecard{
+    position:relative;text-align:left;padding:14px 14px 12px;border-radius:22px;
+    background:linear-gradient(170deg,#FFFFFF,#FFF9F1);
+    border:1.5px solid var(--line);
+    box-shadow:0 3px 0 rgba(203,175,141,.20), 0 14px 22px -20px rgba(140,100,60,.6);
+    display:flex;flex-direction:column;gap:5px;min-height:92px;
+    transition:transform .12s ease,box-shadow .12s ease;
+  }
+  .zonecard .magnet{
+    position:absolute;top:-6px;left:50%;margin-left:-9px;
+    width:18px;height:11px;border-radius:4px;
+    background:linear-gradient(180deg,#FFD8C6,#F7BFA9);
+    box-shadow:0 1px 0 rgba(190,130,100,.35);opacity:.95;
+  }
+  .zonecard[data-goto="fridge"]{background:linear-gradient(170deg,#F5FCFA,#E2F7F2);border-color:#D2EDE6;box-shadow:0 3px 0 #C8E7DF, 0 14px 22px -20px rgba(60,140,125,.6)}
+  .zonecard[data-goto="freezer"]{background:linear-gradient(170deg,#F7FBFF,#E6F1FD);border-color:#D5E6F8;box-shadow:0 3px 0 #CBE0F4, 0 14px 22px -20px rgba(70,120,180,.6)}
+  .zonecard[data-goto="kimchi"]{background:linear-gradient(170deg,#FFF8F5,#FFE9E1);border-color:#FAD9CC;box-shadow:0 3px 0 #F6D2C3, 0 14px 22px -20px rgba(180,90,70,.6)}
+  .zonecard[data-goto="room"]{background:linear-gradient(170deg,#FFFCEF,#FFF1C9);border-color:#F7E3AC;box-shadow:0 3px 0 #F1DB9D, 0 14px 22px -20px rgba(170,140,50,.6)}
+  .zonecard:active{transform:translateY(2px) scale(.99);box-shadow:none}
+  .zonecard .zt{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:800;color:#5C5148;letter-spacing:-.02em}
+  .zonecard .zt em{
+    font-style:normal;font-size:14px;line-height:1;display:inline-grid;place-items:center;
+    width:24px;height:24px;border-radius:9px;background:rgba(255,255,255,.9);
+    box-shadow:inset 0 1px 0 #fff, 0 1px 0 rgba(180,150,115,.2);
+  }
+  .zonecard .zc{font-size:22px;font-weight:800;letter-spacing:-.04em;line-height:1.15;font-variant-numeric:tabular-nums;color:#3B3128;text-shadow:0 1px 0 rgba(255,255,255,.85)}
+  .zonecard .zc small{font-size:11.5px;font-weight:700;color:#A0917F;letter-spacing:0}
+  .zonecard .zbar{height:5px;border-radius:99px;background:rgba(255,255,255,.75);overflow:hidden;margin-top:2px;box-shadow:inset 0 1px 2px rgba(160,130,95,.18)}
+  .zonecard .zbar i{display:block;height:100%;border-radius:99px;box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
+
+  /* ---------- 재료 목록 ---------- */
+  .ghead{
+    display:flex;align-items:center;gap:6px;margin:16px 3px 8px;
+    font-size:13px;font-weight:800;color:#7A6B58;letter-spacing:-.02em;
+  }
+  .ghead em{
+    font-style:normal;font-weight:800;font-size:10.5px;color:#A08C77;
+    background:#FFF8EC;border:1px solid #F3E3CE;border-radius:99px;
+    padding:1px 7px;line-height:1.5;font-variant-numeric:tabular-nums;
+  }
+  .list-card{
+    display:flex;flex-direction:column;gap:5px;
+    background:none;border:0;box-shadow:none;overflow:visible;border-radius:0;
+  }
+  .item{
+    display:flex;align-items:center;padding:0 4px 0 10px;min-height:48px;
+    border-radius:16px;
+    background:linear-gradient(180deg,#FFFFFF,#FFFDF8);
+    border:1.5px solid #F5EADC;
+    box-shadow:0 2px 0 rgba(205,178,145,.15);
+    transition:background .15s ease,border-color .15s ease,transform .12s ease;
+  }
+  .item:active{transform:scale(.995)}
+  .item.out{
+    background:linear-gradient(180deg,#FDF8F2,#FBF1E7);
+    border-color:#F0E2D1;border-style:dashed;box-shadow:none;
+  }
+  .rowmain{
+    flex:1;display:flex;align-items:center;gap:10px;min-height:46px;padding:4px 0;
+    background:none;border:0;text-align:left;cursor:pointer;min-width:0;
+  }
+  .rowmain:active{opacity:.66}
+  .check{
+    flex:0 0 auto;width:25px;height:25px;border-radius:9px;
+    border:2px solid #E5D6C5;background:#FFFDF9;display:grid;place-items:center;
+    box-shadow:inset 0 1px 2px rgba(180,150,115,.14);
+    transition:background .16s ease,border-color .16s ease,transform .16s ease,box-shadow .16s ease;
+  }
+  .check svg{opacity:0;transform:scale(.5) rotate(-12deg);transition:opacity .16s ease,transform .16s ease;stroke:#fff}
+  .item.have .check{
+    background:linear-gradient(160deg,#8AE0C4,#4FBE86);
+    border-color:#46B37E;
+    box-shadow:0 2px 0 #3E9E6D, inset 0 1px 0 rgba(255,255,255,.5);
+  }
+  .item.have .check svg{opacity:1;transform:scale(1) rotate(0)}
+  .item.out .check{border-style:dashed;border-color:#DCC9B5;background:#FFFCF6}
+  .item.out .name{color:#AC9F92;text-decoration:line-through;text-decoration-color:#D6C3B0;text-decoration-thickness:1.6px}
+  .name{font-size:14.5px;font-weight:600;color:#332D28;min-width:0;word-break:keep-all;overflow-wrap:anywhere;letter-spacing:-.02em}
+  .del{
+    flex:0 0 auto;width:36px;height:36px;border-radius:50%;border:0;background:none;
+    color:#CBBAA6;display:grid;place-items:center;cursor:pointer;
+  }
+  .del svg{width:12px;height:12px}
+  .del:active{background:#FBEFE4;color:#BE6449}
+
+  /* ---------- 구역 헤더 ---------- */
+  .zonehead{display:flex;align-items:center;gap:9px;margin:2px 2px 13px}
+  .zonehead .zh-emoji{
+    font-size:17px;line-height:1;display:inline-grid;place-items:center;
+    width:32px;height:32px;border-radius:12px;background:#F4FBF9;
+    box-shadow:inset 0 1px 0 #fff, 0 2px 0 rgba(190,225,215,.85);
+  }
+  .zonehead[data-zone="fridge"] .zh-emoji{background:linear-gradient(160deg,#F4FDFB,#DFF6F1);box-shadow:inset 0 1px 0 #fff, 0 2px 0 #C4E9DE}
+  .zonehead[data-zone="freezer"] .zh-emoji{background:linear-gradient(160deg,#F7FBFF,#E3F0FD);box-shadow:inset 0 1px 0 #fff, 0 2px 0 #CCE1F6}
+  .zonehead[data-zone="kimchi"] .zh-emoji{background:linear-gradient(160deg,#FFF8F5,#FFE6DC);box-shadow:inset 0 1px 0 #fff, 0 2px 0 #F8D3C6}
+  .zonehead[data-zone="room"] .zh-emoji{background:linear-gradient(160deg,#FFFCF0,#FFF0C8);box-shadow:inset 0 1px 0 #fff, 0 2px 0 #F2DE9F}
+  .zonehead h2{margin:0;font-size:17.5px;font-weight:800;letter-spacing:-.035em}
+  .zonehead .zh-meta{
+    margin-left:auto;font-size:11.5px;font-weight:800;color:#9A8D80;font-variant-numeric:tabular-nums;
+    background:linear-gradient(180deg,#FFF9EF,#FBF0E1);border:1.5px solid #F2E3CE;
+    padding:4px 10px;border-radius:99px;box-shadow:0 1px 0 #F3E5D4;
+  }
+
+  /* ---------- 추천 요리 ---------- */
+  .callout{
+    display:flex;gap:10px;padding:14px 15px;border-radius:20px;
+    background:linear-gradient(180deg,#FFFBF1,#FFF5E4);
+    border:1.5px solid #F7E8D0;margin-bottom:14px;
+    box-shadow:0 2px 0 #F7E7D0;
+  }
+  .callout .co-ico{font-size:16px;line-height:1.4}
+  .callout p{margin:0;font-size:12.5px;line-height:1.58;color:#7E6A55;word-break:keep-all}
+
+  .recipe{
+    position:relative;
+    background:linear-gradient(180deg,#FFFFFF,#FFFDF7);
+    border:1.5px solid #F5EADC;border-radius:20px;
+    box-shadow:0 2px 0 rgba(203,175,141,.16), 0 12px 22px -20px rgba(140,100,60,.5);
+    margin:14px 0 12px;overflow:visible;
+  }
+  .recipe::before{
+    content:'';position:absolute;top:-7px;left:24px;width:52px;height:14px;border-radius:3px;
+    background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0) 48%), rgba(246,203,171,.78);
+    box-shadow:0 1px 2px rgba(170,130,90,.16);
+    transform:rotate(-2.5deg);z-index:3;pointer-events:none;
+  }
+  .recipe.p100{background:linear-gradient(180deg,#FBFFFD,#EFFBF4);border-color:#CFEBDC;box-shadow:0 2px 0 #CBE9DA, 0 12px 22px -20px rgba(60,140,100,.5)}
+  .recipe.p100::before{background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0) 48%), rgba(140,214,186,.75)}
+  .recipe.p70{background:linear-gradient(180deg,#FFFEF8,#FFF9EA);border-color:#F6E7C8}
+  .recipe.open{border-color:#F0DCC3}
+  .recipe.p100.open{border-color:#BEE3D1}
+  .rhead{
+    width:100%;display:flex;align-items:flex-start;gap:11px;padding:16px 14px 10px;
+    background:none;border:0;border-radius:20px 20px 0 0;text-align:left;cursor:pointer;
+  }
+  .rhead:active{background:rgba(255,248,240,.7)}
+  .rnum{
+    flex:0 0 auto;width:27px;height:27px;border-radius:10px;
+    background:linear-gradient(180deg,#FFF8EE,#FBEDDD);color:#A8814F;
+    border:1px solid #F3E1CB;
+    font-size:12px;font-weight:800;
+    display:grid;place-items:center;font-variant-numeric:tabular-nums;margin-top:1px;
+    box-shadow:0 1px 0 #F1DEC5;
+  }
+  .recipe.p100 .rnum{background:linear-gradient(180deg,#F2FDF7,#DDF5E8);color:#2C8F5D;border-color:#C9EBD8;box-shadow:0 1px 0 #BFE6D2}
+  .rtext{min-width:0;flex:1}
+  .rt{display:block;font-size:15px;font-weight:800;letter-spacing:-.03em;color:#2F2924;line-height:1.35;word-break:keep-all}
+  .rs{display:block;margin-top:3px;font-size:12.5px;color:#91857A;line-height:1.42;word-break:keep-all}
+  .rpct{
+    flex:0 0 auto;font-size:11.5px;font-weight:800;padding:4px 9px;border-radius:99px;
+    font-variant-numeric:tabular-nums;margin-top:1px;white-space:nowrap;
+    background:#FBF1E4;color:#9A8B7A;border:1px solid #F3E3CE;
+  }
+  .rpct.hi{background:linear-gradient(180deg,#F1FDF7,#DDF5E8);color:#2C8F5D;border-color:#C9EBD8}
+  .rpct.mid{background:linear-gradient(180deg,#FFF9EC,#FDEFD3);color:#B47A32;border-color:#F8E7C6}
+  .rmatch{height:4px;background:#F5EDE2;margin:0 14px;border-radius:99px;overflow:hidden}
+  .rmatch i{display:block;height:100%;border-radius:99px;background:#CDD9D1;transition:width .3s ease}
+  .recipe.p100 .rmatch i{background:linear-gradient(90deg,#84DCC6,#4FBE86)}
+  .recipe.p70 .rmatch i{background:linear-gradient(90deg,#FFD48A,#F0A94F)}
+  .rmiss{display:flex;flex-wrap:wrap;gap:5px;padding:10px 14px 12px}
+  .chip{
+    font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:11px;
+    background:linear-gradient(180deg,#FFF6F1,#FCEDE6);color:#B05A44;border:1.5px solid #F9DDD0;
+    box-shadow:0 1px 0 #F7D9CB;
+  }
+  .chip.ok{background:linear-gradient(180deg,#F3FDF8,#E5F7EE);color:#2C8F5D;border-color:#CFECDD;box-shadow:0 1px 0 #C7E8D7}
+
+  .rbody{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s ease}
+  .recipe.open .rbody{grid-template-rows:1fr}
+  .rbody-in{overflow:hidden}
+  .rbody-c{padding:4px 14px 16px;border-top:1.5px dashed #F3E8DA;margin-top:0}
+  .rblock{margin-top:12px}
+  .rblock h4{
+    margin:0 0 6px;font-size:11.5px;font-weight:800;letter-spacing:.02em;color:#A28A6E;
+    display:flex;align-items:center;gap:5px;
+  }
+  .rblock p{margin:0;font-size:13px;line-height:1.62;color:#4C443C;word-break:keep-all}
+  .mat{margin-top:9px}
+  .mat .mlabel{display:inline-block;font-size:11px;font-weight:800;color:#AE7A44;background:#FFF6E8;border:1px solid #F6E5CB;padding:2px 8px;border-radius:8px;margin-bottom:4px}
+  .mat p{margin:0;font-size:13px;line-height:1.6;color:#4C443C;word-break:keep-all}
+  .steps{margin:0;padding:0 0 0 2px;list-style:none;counter-reset:s}
+  .steps li{
+    position:relative;padding:0 0 9px 25px;font-size:13px;line-height:1.6;color:#4C443C;
+    counter-increment:s;word-break:keep-all;
+  }
+  .steps li::before{
+    content:counter(s);position:absolute;left:0;top:1px;
+    width:18px;height:18px;border-radius:7px;background:linear-gradient(180deg,#FFF8EE,#F8ECDB);color:#A08A70;
+    border:1px solid #F1E0C9;
+    font-size:10.5px;font-weight:800;display:grid;place-items:center;font-variant-numeric:tabular-nums;
+  }
+  .steps li:last-child{padding-bottom:0}
+  .point{
+    display:flex;gap:8px;margin-top:13px;padding:11px 13px;border-radius:14px;
+    background:linear-gradient(180deg,#FFFCF1,#FFF7E2);border:1.5px solid #F7EAD0;
+  }
+  .point span{font-size:13px;line-height:1.4}
+  .point p{margin:0;font-size:12.5px;line-height:1.6;color:#7C6647;word-break:keep-all}
+
+  .empty{
+    text-align:center;padding:26px 18px;color:#9A8D80;font-size:13px;line-height:1.6;
+  }
+  .empty .ee{display:block;font-size:30px;margin-bottom:8px}
+
+  /* 바로 가능한 요리 미리보기 */
+  .mini{
+    display:flex;align-items:center;gap:10px;width:100%;min-height:54px;
+    padding:12px 14px;background:none;border:0;text-align:left;cursor:pointer;
+  }
+  .mini + .mini{border-top:1.5px dashed #F5EADC}
+  .mini:active{background:#FFFAF3}
+  .mini-num{
+    flex:0 0 auto;width:24px;height:24px;border-radius:9px;
+    background:linear-gradient(180deg,#F2FDF7,#DDF5E8);color:#2C8F5D;border:1px solid #C9EBD8;
+    font-size:11px;font-weight:800;display:grid;place-items:center;font-variant-numeric:tabular-nums;
+    box-shadow:0 1px 0 #BFE6D2;
+  }
+  .mini-t{flex:1;min-width:0;font-size:14px;font-weight:700;color:#332D28;letter-spacing:-.025em;word-break:keep-all}
+  .mini-p{flex:0 0 auto;font-size:11.5px;font-weight:800;color:#2C8F5D;font-variant-numeric:tabular-nums}
+  .outwrap{display:flex;flex-wrap:wrap;gap:7px;padding:14px}
+  button.chip{cursor:pointer;font-family:inherit;transition:transform .12s ease}
+  button.chip:active{transform:translateY(2px);box-shadow:none}
+
+  /* ---------- 소진 순서 / 설정 ---------- */
+  details.tips{
+    background:linear-gradient(180deg,#FFFFFF,#FFFDF7);
+    border:1.5px solid var(--line);border-radius:20px;
+    box-shadow:var(--shadow);overflow:hidden;
+  }
+  details.tips > summary{
+    list-style:none;cursor:pointer;padding:15px 15px;font-size:13.5px;font-weight:800;
+    display:flex;align-items:center;gap:7px;color:#4C443C;
+  }
+  details.tips > summary::-webkit-details-marker{display:none}
+  details.tips > summary .chev{
+    margin-left:auto;color:#C0B2A2;font-size:11px;transition:transform .2s ease;
+    background:#FBF1E4;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;
+  }
+  details.tips[open] > summary .chev{transform:rotate(180deg)}
+  .tips-body{padding:2px 15px 16px;border-top:1.5px dashed #F3E8DA}
+  .tips-body ol{margin:12px 0 0;padding:0;list-style:none;counter-reset:t}
+  .tips-body li{
+    position:relative;font-size:12.5px;line-height:1.6;color:#5E554C;margin-bottom:9px;
+    padding-left:23px;counter-increment:t;word-break:keep-all;
+  }
+  .tips-body li::before{
+    content:counter(t);position:absolute;left:0;top:0;
+    width:17px;height:17px;border-radius:6px;background:#FFF7EA;border:1px solid #F4E3CB;
+    color:#B08A56;font-size:10px;font-weight:800;display:grid;place-items:center;
+  }
+  .tips-body li:last-child{margin-bottom:0}
+
+  .setting{display:flex;align-items:center;gap:12px;padding:15px}
+  .setting + .setting{border-top:1.5px dashed #F5EADC}
+  .setting .st-t{flex:1;min-width:0}
+  .setting .st-t b{display:block;font-size:13.5px;font-weight:800;color:#3A332D;letter-spacing:-.02em}
+  .setting .st-t span{display:block;font-size:11.5px;color:#9A8D80;margin-top:3px;line-height:1.45;word-break:keep-all}
+  .btn-ghost{
+    flex:0 0 auto;height:36px;padding:0 14px;border-radius:12px;
+    border:1.5px solid var(--line-2);background:linear-gradient(180deg,#FFFFFF,#FFFAF2);color:#7A6A58;
+    font-size:12.5px;font-weight:800;cursor:pointer;box-shadow:0 2px 0 rgba(203,175,141,.22);
+  }
+  .btn-ghost:active{transform:translateY(2px);box-shadow:none;background:#FFF7EE}
+
+  /* ---------- 입력 바 ---------- */
+  .composer{
+    position:fixed;left:0;right:0;bottom:0;z-index:30;
+    max-width:430px;margin:0 auto;
+    display:flex;gap:8px;align-items:center;
+    padding:12px 16px calc(12px + var(--safe-b));
+    background:linear-gradient(180deg,rgba(255,249,241,0) 0%,rgba(255,249,241,.90) 26%,#FFF7ED 58%);
+  }
+  .composer.hide{display:none}
+  .czone{
+    flex:0 0 auto;height:48px;border-radius:15px;border:1.5px solid var(--line-2);
+    background:linear-gradient(180deg,#FFFFFF,#FFFAF3);
+    box-shadow:0 2px 0 rgba(203,175,141,.2);
+    color:#5F554C;font-size:13px;font-weight:700;padding:0 8px;max-width:98px;
+  }
+  .cinput{
+    flex:1;min-width:0;height:48px;border-radius:15px;border:1.5px solid var(--line-2);
+    background:linear-gradient(180deg,#FFFFFF,#FFFCF7);
+    box-shadow:0 2px 0 rgba(203,175,141,.2), inset 0 1px 0 #fff;
+    padding:0 15px;font:inherit;font-size:15px;color:var(--ink);
+  }
+  .cinput::placeholder{color:#BBAE9F}
+  .cinput:focus,.czone:focus{outline:none;border-color:#F1B79F;box-shadow:0 0 0 3.5px rgba(240,147,123,.16), inset 0 1px 0 #fff}
+  .cbtn{
+    flex:0 0 auto;height:48px;padding:0 18px;border-radius:15px;border:0;
+    background:linear-gradient(180deg,#FFA98F,#F0866B);color:#fff;font-size:14px;font-weight:800;
+    box-shadow:0 3px 0 #D46E55, 0 10px 16px -12px rgba(200,100,70,.9);
+    cursor:pointer;letter-spacing:-.01em;
+  }
+  .cbtn:active{transform:translateY(2px);box-shadow:0 1px 0 #D46E55}
+
+  /* ---------- 토스트 ---------- */
+  .toast{
+    position:fixed;left:50%;bottom:calc(90px + var(--safe-b));z-index:50;
+    transform:translate(-50%,14px);opacity:0;pointer-events:none;
+    display:flex;align-items:center;gap:12px;
+    max-width:calc(100vw - 40px);
+    background:linear-gradient(180deg,#4A3E34,#3A3028);color:#FFF8F0;padding:12px 15px;border-radius:16px;
+    font-size:13px;font-weight:600;
+    box-shadow:0 3px 0 rgba(40,28,18,.25), 0 14px 28px -14px rgba(40,28,18,.65);
+    transition:opacity .22s ease,transform .22s ease;
+  }
+  .toast span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .toast button{
+    flex:0 0 auto;background:none;border:0;padding:3px 1px;color:#FFD08A;
+    font-size:13px;font-weight:800;cursor:pointer;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+
+  /* ---------- 꼬리말 ---------- */
+  .footer-note{
+    margin:18px 0 4px;text-align:center;font-size:11.5px;font-weight:600;color:#B5A492;
+    letter-spacing:-.01em;
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    *{transition-duration:.01ms !important;animation-duration:.01ms !important}
+  }
+</style>
+</head>
+<body ontouchstart="">
+<div class="app">
+  <header class="appbar">
+    <div class="bartop">
+      <div>
+        <h1><span class="h1-emoji">🧊</span>우리 집 냉장고</h1>
+        <p class="sub" id="subline">불러오는 중…</p>
+      </div>
+    </div>
+    <div class="meter" aria-hidden="true"><i id="meterFill" style="width:100%"></i></div>
+    <nav class="tabs" id="tabs" aria-label="냉장고 구역"></nav>
+  </header>
+
+  <main id="view" role="main"></main>
+
+  <form class="composer" id="composer" autocomplete="off">
+    <select class="czone" id="addZone" aria-label="추가할 구역">
+      <option value="fridge">🧊 냉장실</option>
+      <option value="freezer">❄️ 냉동고</option>
+      <option value="kimchi">🫙 김치냉장고</option>
+      <option value="room">🥫 실온</option>
+    </select>
+    <input class="cinput" id="addName" type="text" enterkeyhint="done" placeholder="새 재료 추가 (예: 깻잎 한 봉)" aria-label="새 재료 이름">
+    <button class="cbtn" type="submit">추가</button>
+  </form>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<noscript>
+  <p style="padding:20px;font-size:14px">이 화면은 자바스크립트가 필요해요. 브라우저 설정에서 스크립트를 켜 주세요.</p>
+</noscript>
+
+<script>
+(function () {
+  'use strict';
+
+  /* =========================================================
+     1. 기본 데이터 — 노션 「🧊 우리 집 냉장고 보드」 (2026-11-27 기준)
+     ========================================================= */
+  var ZONES = [
+    { id: 'fridge',  label: '냉장실',       emoji: '🧊', color: 'var(--z-fridge)',  hex: '#6FCDBC' },
+    { id: 'freezer', label: '냉동고',       emoji: '❄️', color: 'var(--z-freezer)', hex: '#8CC3F2' },
+    { id: 'kimchi',  label: '김치냉장고',   emoji: '🫙', color: 'var(--z-kimchi)',  hex: '#FFAB98' },
+    { id: 'room',    label: '실온',         emoji: '🥫', color: 'var(--z-room)',    hex: '#F1C34C' }
+  ];
+
+  var BASE = [
+    { zone: 'fridge', group: '🥗 채소·버섯', items: [
+      ['baechu',   '배추 4포기'],
+      ['daepa',    '파(대파)'],
+      ['yangpa',   '양파'],
+      ['danggeun', '당근'],
+      ['saesongi', '새송이버섯'],
+      ['paprika',  '파프리카(빨강·노랑)'],
+      ['oi',       '오이'],
+      ['aehobak',  '애호박'],
+      ['paengi',   '팽이버섯'],
+      ['gochu',    '고추(초록)'],
+      ['sangchu',  '잎채소(상추) 1봉']
+    ]},
+    { zone: 'fridge', group: '🥚 계란·두부', items: [
+      ['gyeran', '계란'],
+      ['dubu',   '두부']
+    ]},
+    { zone: 'fridge', group: '🦑 젓갈·양념', items: [
+      ['nakjijeot', '낙지젓갈'],
+      ['jogaejeot', '조개젓'],
+      ['jang',      '간장·고추장'],
+      ['mayo',      '마요네즈']
+    ]},
+    { zone: 'fridge', group: '🍱 반찬·간편식', items: [
+      ['buljokbal', '양념 불족발(매운맛)', false],
+      ['dotorimuk', '도토리묵'],
+      ['bienna',    '비엔나 소시지'],
+      ['vn_noodle', 'CJ 베트남 쌀국수(유통기한 2027.01.29)']
+    ]},
+    { zone: 'fridge', group: '🐟 건어물·육수', items: [
+      ['hwangtae',  '황태채(명태 건어포 150g)'],
+      ['dongchimi', '동치미 육수']
+    ]},
+
+    { zone: 'freezer', group: '🥩 고기·해산물', items: [
+      ['samgyeop',  '삼겹살'],
+      ['deunggabi', '등갈비'],
+      ['saewoo',    '새우'],
+      ['ojingeo',   '손질 오징어'],
+      ['gajami',    '가자미'],
+      ['borigulbi', '보리굴비'],
+      ['gul',       '굴'],
+      ['ureong',    '우렁'],
+      ['dak',       '절단 닭']
+    ]},
+    { zone: 'freezer', group: '🍢 어묵·건어물', items: [
+      ['odeng',    '오뎅'],
+      ['myeolchi', '멸치']
+    ]},
+    { zone: 'freezer', group: '🥟 만두·냉동 재료', items: [
+      ['mandu',        '냉동만두'],
+      ['nugget',       '치킨너겟'],
+      ['garlic',       '다진 마늘'],
+      ['frozen_stock', '얼린 육수']
+    ]},
+    { zone: 'freezer', group: '🎃 채소(소분)', items: [
+      ['hobak',    '호박 (소분)'],
+      ['danhobak', '단호박'],
+      ['ssarisun', '싸리순']
+    ]},
+
+    { zone: 'kimchi', group: '🥬 김치류', items: [
+      ['baechugimchi', '배추김치(포기김치)'],
+      ['gatkimchi',    '갓김치'],
+      ['pakimchi',     '파김치'],
+      ['yeolmu',       '열무김치']
+    ]},
+    { zone: 'kimchi', group: '🥫 장아찌·장류', items: [
+      ['doenjang',    '된장'],
+      ['garlicjjang', '마늘쫑장아찌'],
+      ['gochuji',     '고추지']
+    ]},
+    { zone: 'kimchi', group: '🍚 쌀·음료·기타', items: [
+      ['ssal',     '쌀'],
+      ['geomunkong','검은콩'],
+      ['saengsu',  '생수']
+    ]},
+
+    { zone: 'room', group: '🥔 채소·구근', items: [
+      ['gamja',  '감자'],
+      ['goguma', '고구마']
+    ]},
+    { zone: 'room', group: '🥫 통조림·캔', items: [
+      ['spam',     '스팸'],
+      ['golbaengi', '골뱅이'],
+      ['chamchi',  '참치']
+    ]},
+    { zone: 'room', group: '🍅 소스·양념', items: [
+      ['spag_sauce', '스파게티 소스']
+    ]},
+    { zone: 'room', group: '🍜 면', items: [
+      ['rice_noodle', '쌀국수'],
+      ['pasta',       '파스타면'],
+      ['guksu',       '국수']
+    ]},
+    { zone: 'room', group: '🌾 가루', items: [
+      ['milgaru',    '밀가루'],
+      ['buchimgaru', '부침가루']
+    ]}
+  ];
+
+  var CUSTOM_GROUP = '✍️ 직접 추가';
+
+  /* need: 재료 id. 배열이면 그중 하나만 있으면 충족 */
+  var RECIPES = [
+    {
+      num: 1,
+      title: '삼겹살 김치찌개',
+      sub: '잘 익은 배추김치가 있으니 제일 먼저',
+      need: ['samgyeop', 'baechugimchi', 'dubu', 'daepa', 'yangpa', 'garlic'],
+      mats: [{ label: '재료', text: '배추김치 2컵(잘게 썰기), 김치 국물 1/2컵, 삼겹살 200g, 두부 1/2모, 대파 1대, 양파 1/2개, 다진 마늘 1큰술, 물 600ml' }],
+      steps: [
+        '냄비에 삼겹살을 먼저 볶아 기름 내기',
+        '김치 넣고 5분 더 볶기',
+        '김치 국물과 물을 붓고 15분 끓이기',
+        '두부·양파 넣고 5분',
+        '대파·다진 마늘 넣고 한소끔',
+        '간 보기'
+      ],
+      point: '삼겹살 기름에 김치를 충분히 볶아야 국물이 깊어져요. 두부는 마지막에 넣어야 부서지지 않아요.'
+    },
+    {
+      num: 2,
+      title: '매콤 오징어볶음',
+      sub: '냉동 손질 오징어로 15분',
+      need: ['ojingeo', 'yangpa', 'danggeun', 'daepa', 'jang', 'garlic'],
+      mats: [{ label: '재료', text: '손질 오징어 2마리, 양파 1개, 당근 1/2개, 대파 1대, 고추장 2큰술, 고춧가루 1큰술, 간장 1큰술, 다진 마늘 1큰술, 설탕 1큰술, 참기름 약간' }],
+      steps: [
+        '양념을 미리 섞어 두기',
+        '오징어·양파·당근을 센 불에 3분 볶기',
+        '양념 넣고 3~4분 더 볶기',
+        '대파·참기름 넣고 마무리'
+      ],
+      point: '오징어는 익는 시간이 짧으니 센 불에서 짧게. 오래 볶으면 질겨져요.'
+    },
+    {
+      num: 3,
+      title: '얼린 육수 만둣국',
+      sub: '육수랑 만두가 다 있어서 10분',
+      need: ['frozen_stock', 'mandu', 'gyeran', 'daepa'],
+      mats: [{ label: '재료', text: '얼린 육수 600ml, 냉동만두 8~10개, 계란 1개, 대파 1대, 국간장 1큰술, 소금 약간' }],
+      steps: [
+        '얼린 육수를 녹여 끓이기',
+        '만두 넣고 5분 끓이기',
+        '계란 풀어 넣고 대파 송송 썰어 넣기',
+        '국간장·소금으로 간 맞추기'
+      ],
+      point: '만두가 위로 떠오르면 속까지 익은 거예요. 김치나 마늘쫑장아찌를 곁들이면 한 끼가 돼요.'
+    },
+    {
+      num: 4,
+      title: '배추된장국',
+      sub: '배추 4포기라 부담 없이',
+      need: ['baechu', 'dubu', 'doenjang', 'daepa', 'yangpa'],
+      mats: [{ label: '재료', text: '배추 3~4잎, 두부 1/2모, 된장 1큰술, 대파 1대, 양파 1/2개, 다진 마늘 약간(선택), 물 600ml' }],
+      steps: [
+        '배추를 한입 크기로 썰어 물에 넣고 10분 끓이기',
+        '된장을 체에 걸러 풀고 5분 더 끓이기',
+        '두부·양파 넣고 3분',
+        '대파·마늘 넣고 한소끔',
+        '간 보기'
+      ],
+      point: '된장을 체에 걸러 풀면 국물이 맑고 텁텁하지 않아요.'
+    },
+    {
+      num: 5,
+      title: '새우·새송이버섯 볶음밥',
+      sub: '냉동 새우로 한 그릇',
+      need: ['saewoo', 'saesongi', 'danggeun', 'gyeran', 'ssal'],
+      mats: [{ label: '재료', text: '새우 10~12마리, 새송이버섯 2개, 당근 1/3개, 계란 2개, 밥 2공기, 간장 1큰술, 다진 마늘 1/2큰술, 참기름 약간, 마요네즈 1큰술(선택)' }],
+      steps: [
+        '계란을 먼저 스크램블 해서 따로 덜어 두기',
+        '새우·새송이버섯·당근·마늘 볶기',
+        '밥 넣고 간장 두르며 고루 볶기',
+        '계란 다시 넣고 섞기',
+        '참기름과 마요네즈로 마무리'
+      ],
+      point: '마요네즈를 마지막에 살짝 넣으면 고소함이 확 올라가요. 새우는 물기를 꼭 닦고 넣으세요.'
+    },
+    {
+      num: 6,
+      title: '배추겉절이 & 젓갈·장아찌 한 상',
+      sub: '불 안 쓰는 밥상',
+      need: ['baechu', ['nakjijeot', 'jogaejeot'], 'yangpa', 'daepa', 'garlic', ['garlicjjang', 'gochuji'], 'doenjang', ['gatkimchi', 'pakimchi', 'yeolmu'], 'geomunkong'],
+      mats: [
+        { label: '겉절이', text: '배추 6~8잎, 낙지젓갈 또는 조개젓 1큰술, 양파 1/2개, 대파 1대, 고춧가루 2큰술, 다진 마늘 1/2큰술, 설탕 1/2큰술' },
+        { label: '차림', text: '낙지젓갈·조개젓은 참기름 한 방울 두르고 파 송송 → 마늘쫑장아찌·고추지는 간장 살짝 → 된장은 파·양파 다져 쌈장처럼 → 갓김치·파김치·열무김치 곁들이고, 검은콩은 밥에 한 숟가락 넣어 콩밥으로' }
+      ],
+      steps: [
+        '배추를 한입 크기로 썰어 소금에 20분 절이고 물기 짜기',
+        '젓갈·고춧가루·마늘·설탕 넣고 버무리기',
+        '양파·파 넣고 한 번 더 버무리기'
+      ],
+      point: '젓갈이 짜니 겉절이 소금은 마지막에 간 보고 넣으세요. 바로 먹어도 되고 하루 두면 더 맛있어요.'
+    },
+    {
+      num: 7,
+      title: '황태 해장국',
+      sub: '황태채로 속 풀기, 20분',
+      need: ['hwangtae', 'dubu', 'gyeran', 'daepa', 'garlic', 'dongchimi'],
+      mats: [{ label: '재료', text: '황태채 30g, 물 700ml(동치미 육수 200ml를 섞으면 더 좋아요), 두부 1/2모, 계란 1개, 대파 1대, 다진 마늘 1/2큰술, 국간장 1큰술, 참기름 1큰술, 소금 약간' }],
+      steps: [
+        '황태채를 물에 5분 불려 물기 꼭 짜기',
+        '참기름에 황태채를 노릇하게 볶기',
+        '물(또는 동치미 육수+물)을 붓고 10분 끓이기',
+        '두부·마늘 넣고 3분',
+        '계란 풀어 넣고 대파·국간장·소금으로 간 맞추기'
+      ],
+      point: '황태채를 참기름에 충분히 볶아야 국물이 구수해져요. 동치미 육수를 조금 섞으면 감칠맛이 살아나요.'
+    },
+    {
+      num: 8,
+      title: '애호박·팽이버섯·비엔나 된장찌개',
+      sub: '냉장실 채소 한 번에',
+      need: ['doenjang', 'aehobak', 'paengi', 'bienna', 'yangpa', 'dubu', 'daepa', 'dongchimi'],
+      mats: [{ label: '재료', text: '된장 1.5큰술, 애호박 1/2개, 팽이버섯 1봉, 비엔나 소시지 5개, 양파 1/2개, 두부 1/2모, 대파 1대, 다진 마늘 1/2큰술, 동치미 육수 200ml, 물 400ml' }],
+      steps: [
+        '동치미 육수와 물에 된장을 체에 걸러 풀고 끓이기',
+        '애호박·양파·비엔나 넣고 5분',
+        '팽이버섯·두부 넣고 3분',
+        '대파·마늘 넣고 한소끔',
+        '간 보기'
+      ],
+      point: '팽이버섯은 밑동만 자르고 결대로 찢어 마지막에 넣어야 씹는 맛이 살아요. 비엔나를 먼저 살짝 볶아 넣으면 국물이 더 고소해요.'
+    },
+    {
+      num: 9,
+      title: '파프리카·비엔나 소시지 볶음',
+      sub: '10분 반찬',
+      need: ['paprika', 'bienna', 'yangpa', 'garlic', 'jang'],
+      mats: [{ label: '재료', text: '파프리카 빨강·노랑 각 1/2개, 비엔나 소시지 6개, 양파 1/2개, 다진 마늘 1/2큰술, 간장 1큰술, 케첩 1큰술(선택), 후추 약간, 기름 약간' }],
+      steps: [
+        '비엔나 소시지에 칼집을 넣고 기름에 2분 볶기',
+        '양파·마늘 넣고 1분',
+        '파프리카 넣고 센 불에 2분',
+        '간장·케첩·후추로 마무리'
+      ],
+      point: '파프리카는 오래 볶으면 물러지니 마지막에 센 불에서 짧게. 케첩을 조금 넣으면 아이 반찬으로도 잘 먹어요.'
+    },
+    {
+      num: 10,
+      title: '오이무침 & 동치미 냉국',
+      sub: '불 안 쓰는 시원한 반찬',
+      need: ['oi', 'gochu', 'dongchimi', 'sangchu'],
+      mats: [
+        { label: '오이무침', text: '오이 2개, 소금 1/3큰술, 고춧가루 1큰술, 다진 마늘 1/2큰술, 식초 1큰술, 설탕 1/2큰술, 참기름·통깨, 초록 고추 1개' },
+        { label: '동치미 냉국', text: '동치미 육수 300ml, 오이·고추 채 썬 것, 잎채소, 얼음' },
+        { label: '차림', text: '잎채소 쌈이나 마늘쫑장아찌를 곁들이면 불 안 쓰고 차리는 저녁 반찬 상이 돼요' }
+      ],
+      steps: [
+        '오이 2개를 반달로 썰어 소금 1/3큰술에 10분 절이고 물기 짜기',
+        '고춧가루·다진 마늘·식초·설탕·참기름·통깨로 버무리고 초록 고추 1개 송송',
+        '동치미 냉국: 동치미 육수 300ml에 오이·고추 채 썬 것과 잎채소를 넣고 얼음 동동 — 오이무침과 같이 먹으면 시원하고 아삭해요'
+      ],
+      point: '오이는 물기를 짜야 무침에 물이 안 생기고, 냉국은 얼음을 넣어야 시원해요. 잎채소에 싸 먹으면 한 끼가 돼요.'
+    },
+    {
+      num: 11,
+      title: 'CJ 베트남 쌀국수',
+      sub: '유통기한 2027.01.29, 급할 때 한 그릇',
+      need: ['vn_noodle', 'sangchu', 'gochu', 'daepa'],
+      mats: [{ label: '재료', text: 'CJ 베트남 쌀국수 1봉, 물 400ml, 잎채소(상추) 한 줌, 초록 고추 1/2개, 대파 약간, 식초나 라임 몇 방울(선택)' }],
+      steps: [
+        '물을 끓여 스프와 건더기를 먼저 넣기',
+        '면을 넣고 포장 안내대로 3분 남짓 끓이기',
+        '불을 끄고 잎채소·고추·대파를 올려 마무리'
+      ],
+      point: '잎채소와 고추를 마지막에 올리면 향이 살아요. 유통기한이 2027.01.29까지라 여유가 있으니 상하기 쉬운 재료부터 쓰고 이건 급할 때 한 끼로 남겨 두세요.'
+    },
+    {
+      num: 12,
+      title: '등갈비 김치찜',
+      sub: '냉동 등갈비와 익은 배추김치로 푸짐하게',
+      need: ['deunggabi', 'baechugimchi', 'yangpa', 'daepa', 'garlic'],
+      mats: [{ label: '재료', text: '등갈비 1kg, 배추김치 반 포기(한입 크기로 썰기), 김치 국물 1컵, 양파 1개, 대파 1대, 다진 마늘 1큰술, 국간장 2큰술, 설탕 1/2큰술, 물 800ml' }],
+      steps: [
+        '등갈비는 찬물에 30분 담가 핏물을 빼고 끓는 물에 5분 데쳐 불순물을 걷어내기',
+        '냄비 바닥에 김치를 깔고 등갈비를 올리기',
+        '김치 국물·국간장·설탕·물을 부어 센 불 10분, 중불로 줄여 40분',
+        '양파·대파·다진 마늘을 넣고 10분 더',
+        '국물을 끼얹어 가며 간 보기'
+      ],
+      point: '김치를 아래에 깔아야 타지 않고 고기 국물을 먹어 맛있어요. 남은 국물에 밥을 볶거나 라면 사리를 넣으면 다음 끼니가 돼요.'
+    },
+    {
+      num: 13,
+      title: '보리굴비 구이 한 상',
+      sub: '생선 하나로 밥상 차리기',
+      need: ['borigulbi', ['pakimchi', 'gatkimchi'], 'dubu', 'sangchu', 'ssal'],
+      mats: [{ label: '재료', text: '보리굴비 2마리, 식용유나 참기름 약간, 파김치·갓김치, 두부 1/2모, 잎채소, 쌀밥(검은콩 한 숟가락 넣어도 좋아요)' }],
+      steps: [
+        '보리굴비는 굽기 10분 전 물에 살짝 적셔 겉의 소금기를 걷어내고 물기를 꼭 닦기',
+        '찜기에 5분 쪄서 살을 부드럽게 하기',
+        '기름 두른 팬에 껍질부터 중불 5분, 뒤집어 3분, 마지막에 센 불로 껍질을 바삭하게'
+      ],
+      point: '보리굴비는 그냥 굽기보다 살짝 쪄서 구워야 살이 촉촉해요. 두부는 데쳐 간장만 찍어 곁들이고, 파김치가 제일 잘 맞아요.'
+    },
+    {
+      num: 14,
+      title: '가자미 구이',
+      sub: '해동과 물기 제거가 반',
+      need: ['gajami', 'milgaru'],
+      mats: [{ label: '재료', text: '손질 가자미 2마리, 소금·후추 약간, 밀가루 2큰술, 기름 2큰술, 레몬이나 식초 몇 방울(선택)' }],
+      steps: [
+        '먹기 하루 전 냉장실로 옮겨 해동하고, 급하면 비닐에 넣어 찬물에 20분 두기',
+        '물기를 키친타월로 꼭 닦고 양면에 칼집 넣기',
+        '소금·후추를 뿌리고 밀가루를 얇게 묻히기',
+        '기름 두른 팬 중불에 앞뒤 4분씩 노릇하게'
+      ],
+      point: '물기를 확실히 닦아야 비린내가 없고 살이 부서지지 않아요. 한 번 녹인 생선은 다시 얼리지 말고, 남으면 다음 날 간장 조림으로 돌려 쓰세요.'
+    },
+    {
+      num: 15,
+      title: '오뎅탕 & 어묵볶음',
+      sub: '오뎅 하나로 국물과 반찬',
+      need: ['odeng', ['frozen_stock', 'dongchimi'], 'daepa', 'yangpa', 'paprika'],
+      mats: [
+        { label: '오뎅탕', text: '오뎅 300g, 얼린 육수 600ml(동치미 육수 200ml에 물 400ml를 섞어도 좋아요), 무 100g(없으면 생략), 대파 1대, 국간장 1큰술, 소금·후추 약간' },
+        { label: '어묵볶음', text: '오뎅 200g 채 썰기, 양파 1/2개, 파프리카 1/2개, 간장 1.5큰술, 설탕 1큰술, 다진 마늘 1/2큰술, 참기름·통깨' }
+      ],
+      steps: [
+        '오뎅은 끓는 물에 1분 데쳐 기름기를 빼기',
+        '육수에 무를 먼저 넣고 10분 끓인 뒤 오뎅을 넣고 5분',
+        '국간장·소금으로 간하고 대파·후추 넣기',
+        '볶음은 양파·파프리카를 먼저 볶고 오뎅과 양념을 넣어 3분'
+      ],
+      point: '어묵을 데쳐 쓰면 국물이 깔끔해요. 오뎅탕 국물에 밥을 말아도 좋고, 남은 오뎅은 그대로 볶음으로 돌리면 됩니다.'
+    },
+    {
+      num: 16,
+      title: '멸치볶음 & 멸치 다시',
+      sub: '반찬과 기본 육수 두 가지',
+      need: ['myeolchi', 'geomunkong', 'garlic'],
+      mats: [
+        { label: '멸치볶음', text: '잔멸치 1컵, 불린 검은콩 2큰술(선택), 간장 1큰술, 물엿이나 설탕 1큰술, 다진 마늘 1/2큰술, 참기름·통깨' },
+        { label: '멸치 다시', text: '국물용 멸치 한 줌(내장과 머리 제거), 물 1L' }
+      ],
+      steps: [
+        '멸치는 마른 팬에 2분 볶아 비린 맛을 날리기',
+        '양념을 넣고 약불에서 3분 버무리듯 볶고 마지막에 참기름·통깨',
+        '다시는 멸치를 마른 팬에 3분 볶은 뒤 물과 함께 10분 우려내 체에 걸러 김치찌개·된장국 육수로 쓰기'
+      ],
+      point: '멸치는 마른 팬에 볶는 것만으로 비린내가 사라져요. 다시 내고 남은 멸치는 버리지 말고 그대로 볶음에 넣으세요.'
+    },
+    {
+      num: 17,
+      title: '단호박 찜 & 호박전',
+      sub: '소분 채소로 반찬 두 가지',
+      need: ['danhobak', 'hobak', 'gyeran', 'milgaru'],
+      mats: [
+        { label: '단호박 찜', text: '단호박 1개, 올리브유·소금이나 꿀 약간' },
+        { label: '호박전', text: '냉동 호박(소분) 1봉, 계란 2개, 밀가루 3큰술, 소금 약간, 기름' }
+      ],
+      steps: [
+        '단호박은 씨를 긁고 8쪽으로 잘라 찜기에서 15분(젓가락이 쑥 들어가면 익은 것), 껍질째 먹기',
+        '호박은 해동해 물기를 꼭 짜고 밑간하기',
+        '밀가루를 얇게 묻히고 계란물에 적셔 기름 두른 팬 중불에 앞뒤 2분씩 노릇하게',
+        '찐 단호박은 으깨서 마요네즈 1큰술과 삶은 계란 다진 것을 섞으면 샐러드가 돼요'
+      ],
+      point: '호박은 물기를 짜야 전이 질척하지 않아요. 단호박은 쪄 두면 반찬·샐러드·간식으로 나눠 쓰기 좋아요.'
+    },
+    {
+      num: 18,
+      title: '골뱅이무침 & 국수 사리',
+      sub: '실온 통조림과 국수로 한 그릇',
+      need: ['golbaengi', 'guksu', 'oi', 'yangpa', 'gochu', 'daepa'],
+      mats: [{ label: '재료', text: '골뱅이 통조림 1캔(골뱅이와 국물 따로), 국수 200g, 오이 1개, 양파 1/2개, 초록 고추 1개, 대파 1대, 고추장 1큰술, 고춧가루 1큰술, 식초 2큰술, 설탕 1큰술, 다진 마늘 1/2큰술, 참기름·통깨' }],
+      steps: [
+        '국수를 삶아 찬물에 헹궈 물기 빼기',
+        '골뱅이와 채 썬 오이·양파·고추에 양념을 넣고 버무리기',
+        '그릇에 국수를 깔고 골뱅이무침을 얹어 비벼 먹기'
+      ],
+      point: '골뱅이 통조림 국물 2큰술을 양념에 넣으면 감칠맛이 살아요. 골뱅이무침만 남으면 밥에 비벼도 한 끼가 돼요.'
+    },
+    {
+      num: 19,
+      title: '감자채볶음 & 간장 감자조림',
+      sub: '감자 하나로 반찬 둘',
+      need: ['gamja', 'yangpa', 'danggeun', 'daepa', 'garlic', 'jang'],
+      mats: [{ label: '재료', text: '감자 3개, 양파 1/2개, 당근 1/3개, 대파 1대, 다진 마늘 1/2큰술, 간장 2큰술, 설탕 1큰술, 참기름·통깨, 기름' }],
+      steps: [
+        '감자는 채 썰어 물에 5분 담가 전분을 빼고 물기 닦기',
+        '기름 두른 팬에 감자·당근을 센 불에 3분 볶기',
+        '양파·마늘 넣고 2분 더 볶으며 간장·설탕으로 간하기',
+        '조림은 감자를 큼직하게 썰어 간장 2큰술·물 1/2컵에 10분 조리기'
+      ],
+      point: '감자채는 물에 담갔다 볶아야 팬에 달라붙지 않고 아삭해요. 조림은 국물이 졸아 감자에 윤기가 날 때 불을 끄세요.'
+    },
+    {
+      num: 20,
+      title: '스팸 김치찌개',
+      sub: '스팸 한 캔으로 국물까지',
+      need: ['spam', 'baechugimchi', 'dubu', 'yangpa', 'daepa', 'garlic'],
+      mats: [{ label: '재료', text: '스팸 1캔, 배추김치 2컵(잘게 썰기), 김치 국물 1/2컵, 두부 1/2모, 양파 1/2개, 대파 1대, 다진 마늘 1/2큰술, 물 600ml' }],
+      steps: [
+        '스팸을 1cm 두께로 썰어 팬에 살짝 굽기',
+        '김치 넣고 5분 볶기',
+        '김치 국물과 물을 붓고 10분 끓이기',
+        '두부·양파 넣고 3분',
+        '대파·마늘 넣고 한소끔'
+      ],
+      point: '스팸을 먼저 구우면 짠맛이 덜하고 고소해요. 스팸이 짜니 국간장·소금은 마지막에 간 보며 넣으세요.'
+    },
+    {
+      num: 21,
+      title: '스팸 계란덮밥',
+      sub: '5분 한 그릇',
+      need: ['spam', 'gyeran', 'ssal', 'yangpa', 'daepa', 'jang'],
+      mats: [{ label: '재료', text: '스팸 1/2캔, 계란 2개, 밥 2공기, 양파 1/2개, 대파 1대, 간장 1큰술, 맛술(없으면 물) 1큰술, 설탕 1/2큰술' }],
+      steps: [
+        '스팸·양파를 볶다가 간장·맛술·설탕과 물 3큰술을 넣고 2분 끓이기',
+        '계란을 풀어 넣고 반쯤 익었을 때 불 끄기',
+        '밥 위에 얹고 대파·통깨 뿌리기'
+      ],
+      point: '계란은 반숙으로 남겨야 밥에 비벼져요. 김치나 오이무침을 곁들이면 짠맛이 잡혀요.'
+    },
+    {
+      num: 22,
+      title: '참치 김치찌개 & 참치마요 덮밥',
+      sub: '참치 캔 하나로 두 끼',
+      need: ['chamchi', 'baechugimchi', 'dubu', 'yangpa', 'daepa', 'mayo', 'ssal'],
+      mats: [
+        { label: '참치 김치찌개', text: '참치 캔 1개(기름 빼기), 배추김치 2컵, 김치 국물 1/2컵, 두부 1/2모, 양파 1/2개, 대파 1대, 다진 마늘 1/2큰술, 물 600ml' },
+        { label: '참치마요 덮밥', text: '참치 1/2캔, 마요네즈 2큰술, 밥 2공기, 김가루나 통깨, 대파 약간' }
+      ],
+      steps: [
+        '김치를 5분 볶고 물과 김치 국물을 부어 10분 끓이기',
+        '참치·두부·양파 넣고 5분',
+        '대파·마늘 넣고 한소끔',
+        '덮밥은 밥에 참치와 마요네즈, 김가루를 얹어 비비기'
+      ],
+      point: '참치는 마지막에 넣어야 부서지지 않아요. 캔 기름을 빼면 국물이 깔끔하고, 남긴 기름은 다른 볶음에 써도 좋아요.'
+    },
+    {
+      num: 23,
+      title: '새우·양파·파프리카 파스타',
+      sub: '파스타면과 냉동 새우로',
+      need: ['pasta', 'saewoo', 'yangpa', 'paprika', 'garlic'],
+      mats: [{ label: '재료', text: '파스타면 200g, 새우 10~12마리, 양파 1개, 파프리카 빨강·노랑 각 1/2개, 마늘 5쪽(다진 마늘 1큰술), 올리브유나 식용유 3큰술, 소금·후추, 고춧가루 약간' }],
+      steps: [
+        '면은 소금 넣은 물에 포장 시간보다 1분 짧게 삶기',
+        '기름에 마늘과 고춧가루를 약불로 향 내기',
+        '새우·양파·파프리카를 센 불에 3분 볶기',
+        '삶은 면과 면수 1/2컵을 넣고 1분 버무리기'
+      ],
+      point: '면수를 넣어야 소스가 면에 붙어요. 새우는 물기를 닦고 넣어야 물이 생기지 않아요.'
+    },
+    {
+      num: 24,
+      title: '잔치국수',
+      sub: '멸치 다시와 국수로 맑은 한 그릇',
+      need: ['guksu', 'myeolchi', 'jang', 'gyeran', 'aehobak', 'danggeun', 'daepa'],
+      mats: [{ label: '재료', text: '국수 200g, 멸치 다시 800ml(멸치에 황태채 조금 섞어도 좋아요), 국간장 2큰술, 계란 2개, 애호박 1/2개, 당근 조금, 대파 1대, 소금 약간' }],
+      steps: [
+        '멸치 다시를 우려 국간장·소금으로 맑게 간하기',
+        '국수를 삶아 찬물에 여러 번 헹구기',
+        '계란 지단과 애호박·당근을 채 썰어 볶아 고명 만들기',
+        '그릇에 국수·국물·고명을 얹기'
+      ],
+      point: '국수는 삶은 뒤 찬물에 충분히 헹궈야 전분이 빠져 불지 않아요. 국물은 국간장으로 간해야 색이 맑아요.'
+    },
+    {
+      num: 25,
+      title: '배추전 & 김치전',
+      sub: '부침가루·밀가루로',
+      need: [['baechu', 'baechugimchi'], ['buchimgaru', 'milgaru'], 'gyeran'],
+      mats: [{ label: '재료', text: '배추 4~5잎 또는 배추김치 2컵, 부침가루 1컵(김치전은 밀가루 1컵에 김치 국물 3큰술), 계란 2개(배추전만), 물 3/4컵, 기름 넉넉히' }],
+      steps: [
+        '배추는 한입 크기로 썰어 소금에 살짝 절이고 물기 짜기',
+        '부침가루 반죽에 배추를 버무려 앞뒤 노릇하게 부치기',
+        '김치전은 김치를 송송 썰어 밀가루 반죽에 섞어 부치기'
+      ],
+      point: '반죽은 되직해야 전이 퍼지지 않아요. 기름을 넉넉히 두르고 중불에서 앞뒤 3분씩 부치세요. 부침가루가 떨어지면 밀가루에 소금·계란을 더해도 돼요.'
+    }
+  ];
+
+  var TIPS = [
+    '배추 4포기 중 1포기는 겉절이로 바로, 1포기는 된장국·볶음용으로 썰어 두기',
+    '남은 2포기는 김치 담그거나 절여서 냉장 보관',
+    '새우·손질 오징어는 오늘·내일 요리에 쓰고, 한 번 녹인 것은 다시 얼리지 않기',
+    '얼린 육수와 냉동만두는 만둣국으로 먼저, 두부는 김치찌개·된장국에 나눠 쓰기',
+    '계란은 계란찜·볶음밥·만둣국에 나눠 쓰고 남으면 삶아 두기',
+    '잎채소·오이·애호박은 사흘 안에 쌈·무침·찌개로 먼저 쓰고, 파프리카는 채 썰어 두면 볶음·샐러드로 바로 쓰기',
+    '황태채는 해장국, 팽이버섯은 된장찌개, 오이무침·동치미 냉국은 저녁 반찬으로, 쌀국수는 유통기한 2027.01.29까지라 마지막에 쓰기',
+    '등갈비는 주말에 김치찜으로 한 번에 익혀 이틀 나눠 먹고, 남은 국물은 볶음밥이나 라면 사리에 쓰기',
+    '보리굴비·가자미는 먹기 하루 전 냉장실로 옮겨 해동하고, 오뎅은 데쳐 국물과 볶음으로 나눠 쓰기',
+    '멸치는 다시 내서 기본 육수로 쓰고 남은 것은 볶음으로, 호박 소분과 단호박은 전·찜으로 먼저 쓰기',
+    '실온 재료는 감자부터 — 감자는 싹이 나기 전에 볶음·조림으로 쓰고, 스팸·참치·골뱅이는 개봉하면 냉장 보관, 밀가루·부침가루는 부침개로, 국수·파스타면·쌀국수는 유통기한 긴 순으로 뒤에 쓰기'
+  ];
+
+  /* =========================================================
+     2. 상태 저장
+     ========================================================= */
+  var STORE_KEY = 'fridgeBoard.v1';
+  var DATA_REV = 2;   // 2 = 2026-11-27 노션 갱신(불족발 소진·도토리묵 추가)
+
+  function defaultItems() {
+    var out = [];
+    BASE.forEach(function (sec) {
+      sec.items.forEach(function (pair) {
+        out.push({ id: pair[0], zone: sec.zone, group: sec.group, name: pair[1], have: pair[2] !== false, custom: false });
+      });
+    });
+    return out;
+  }
+
+  /* 이 기기에 예전 목록이 저장돼 있으면, 새 재료는 채워 넣고
+     노션에서 바뀐 체크 상태만 반영한다(직접 추가·삭제한 것은 그대로 둔다). */
+  function migrate(rev) {
+    BASE.forEach(function (sec) {
+      sec.items.forEach(function (pair) {
+        var exists = false;
+        for (var i = 0; i < state.items.length; i++) {
+          if (state.items[i].id === pair[0]) { exists = true; break; }
+        }
+        if (exists) return;
+        var obj = { id: pair[0], zone: sec.zone, group: sec.group, name: pair[1], have: pair[2] !== false, custom: false };
+        var at = -1;
+        var after = false;
+        for (var k = 0; k < sec.items.length; k++) {
+          if (sec.items[k][0] === pair[0]) { after = true; continue; }
+          if (!after) continue;
+          for (var j = 0; j < state.items.length; j++) {
+            if (state.items[j].id === sec.items[k][0]) { at = j; break; }
+          }
+          break;
+        }
+        if (at < 0) state.items.push(obj);
+        else state.items.splice(at, 0, obj);
+      });
+    });
+
+    if (rev < 2) {
+      var b = itemById('buljokbal');
+      if (b) b.have = false;   // 11-27 노션에서 소진 표시
+    }
+  }
+
+  var state = { items: defaultItems(), savedAt: null, rev: DATA_REV };
+
+  function load() {
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      if (!raw) return;
+      var parsed = JSON.parse(raw);
+      if (!parsed || !Array.isArray(parsed.items)) return;
+      var ok = parsed.items.filter(function (it) {
+        return it && typeof it.id === 'string' && typeof it.name === 'string' && zoneById(it.zone);
+      });
+      if (!ok.length) return;
+      state.items = ok.map(function (it) {
+        return {
+          id: it.id,
+          zone: it.zone,
+          group: typeof it.group === 'string' && it.group ? it.group : CUSTOM_GROUP,
+          name: it.name,
+          have: it.have !== false,
+          custom: !!it.custom
+        };
+      });
+      state.savedAt = typeof parsed.savedAt === 'number' ? parsed.savedAt : null;
+      var rev = typeof parsed.rev === 'number' ? parsed.rev : 1;
+      if (rev < DATA_REV) {
+        migrate(rev);
+        save();
+      }
+    } catch (e) { /* 저장값을 못 읽으면 기본 목록으로 시작 */ }
+  }
+
+  function save() {
+    try {
+      state.savedAt = Date.now();
+      localStorage.setItem(STORE_KEY, JSON.stringify({
+        items: state.items.map(function (it) {
+          return { id: it.id, zone: it.zone, group: it.group, name: it.name, have: it.have, custom: !!it.custom };
+        }),
+        savedAt: state.savedAt,
+        rev: DATA_REV
+      }));
+    } catch (e) { /* 사생활 보호 모드 등에서 저장이 막히면 화면은 그대로 동작 */ }
+  }
+
+  /* =========================================================
+     3. 도우미
+     ========================================================= */
+  function zoneById(id) {
+    for (var i = 0; i < ZONES.length; i++) if (ZONES[i].id === id) return ZONES[i];
+    return null;
+  }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function itemById(id) {
+    for (var i = 0; i < state.items.length; i++) if (state.items[i].id === id) return state.items[i];
+    return null;
+  }
+  function isHave(id) {
+    var it = itemById(id);
+    return !!(it && it.have);
+  }
+  function nameOf(id) {
+    var it = itemById(id);
+    return it ? it.name : id;
+  }
+  function tally() {
+    var total = state.items.length;
+    var have = 0;
+    state.items.forEach(function (it) { if (it.have) have++; });
+    return { total: total, have: have, out: total - have };
+  }
+  function zoneStats(zoneId) {
+    var list = state.items.filter(function (it) { return it.zone === zoneId; });
+    var have = list.filter(function (it) { return it.have; }).length;
+    return { total: list.length, have: have, out: list.length - have };
+  }
+  function pctOf(a, b) { return b > 0 ? Math.round((a / b) * 100) : 0; }
+
+  var CHECK_SVG = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.6l4.6 4.4L19 7.2"/></svg>';
+  var X_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+
+  function readiness(r) {
+    var missing = [];
+    var ok = 0;
+    r.need.forEach(function (entry) {
+      if (Array.isArray(entry)) {
+        var any = entry.some(isHave);
+        if (any) ok++;
+        else missing.push(entry.map(nameOf).join(' / '));
+      } else if (isHave(entry)) {
+        ok++;
+      } else {
+        missing.push(nameOf(entry));
+      }
+    });
+    var total = r.need.length || 1;
+    return { pct: Math.round((ok / total) * 100), ok: ok, total: r.need.length, missing: missing };
+  }
+
+  /* =========================================================
+     4. 탭
+     ========================================================= */
+  var TABS = [
+    { id: 'all',    label: '전체',        emoji: '📋' },
+    { id: 'fridge', label: '냉장실',      emoji: '🧊' },
+    { id: 'freezer',label: '냉동고',      emoji: '❄️' },
+    { id: 'kimchi', label: '김치냉장고',  emoji: '🫙' },
+    { id: 'room',   label: '실온',        emoji: '🥫' },
+    { id: 'cook',   label: '추천 요리',   emoji: '🍳' }
+  ];
+
+  var tab = 'all';
+  var expanded = {};
+  var view, subline, meterFill, tabsEl, composer, addZone, addName, toastEl;
+
+  function buildTabs() {
+    tabsEl.innerHTML = TABS.map(function (t) {
+      var count = t.id === 'cook' ? '' : '<span class="tnum" data-count="' + t.id + '"></span>';
+      return '<button type="button" class="tab" role="tab" data-tab="' + t.id + '" aria-selected="false">' +
+        '<span aria-hidden="true">' + t.emoji + '</span>' + esc(t.label) + count +
+        '</button>';
+    }).join('');
+  }
+
+  function syncTabs() {
+    var kids = tabsEl.children;
+    for (var i = 0; i < kids.length; i++) {
+      var on = kids[i].getAttribute('data-tab') === tab;
+      kids[i].className = 'tab' + (on ? ' on' : '');
+      kids[i].setAttribute('aria-selected', on ? 'true' : 'false');
+    }
+    var total = tally();
+    var counts = { all: total.total, fridge: zoneStats('fridge').total, freezer: zoneStats('freezer').total, kimchi: zoneStats('kimchi').total, room: zoneStats('room').total };
+    tabsEl.querySelectorAll('[data-count]').forEach(function (el) {
+      var k = el.getAttribute('data-count');
+      el.textContent = k in counts ? String(counts[k]) : '';
+    });
+  }
+
+  function syncHeader() {
+    var t = tally();
+    subline.innerHTML = '보유 <b>' + t.have + '</b>개 · 소진 <b>' + t.out + '</b>개';
+    meterFill.style.width = (t.total ? (t.have / t.total) * 100 : 0) + '%';
+  }
+
+  /* =========================================================
+     5. 화면 그리기
+     ========================================================= */
+  function render(opts) {
+    opts = opts || {};
+    var y = opts.keepScroll ? window.pageYOffset : 0;
+
+    syncHeader();
+    syncTabs();
+
+    if (tab === 'all') view.innerHTML = viewAll();
+    else if (tab === 'cook') view.innerHTML = viewCook();
+    else view.innerHTML = viewZone(tab);
+
+    var showComposer = tab !== 'cook';
+    composer.className = 'composer' + (showComposer ? '' : ' hide');
+    addZone.style.display = tab === 'all' ? '' : 'none';
+    if (tab !== 'all' && zoneById(tab)) addZone.value = tab;
+
+    if (opts.keepScroll) window.scrollTo(0, y);
+    else window.scrollTo(0, 0);
+  }
+
+  /* ----- 전체 ----- */
+  function viewAll() {
+    var t = tally();
+    var stats = ZONES.map(function (z) {
+      var s = zoneStats(z.id);
+      return { z: z, s: s };
+    });
+
+    var seg = stats.filter(function (x) { return x.s.total > 0; }).map(function (x) {
+      return '<i style="flex:' + x.s.total + ' 1 0;background:' + x.z.hex + ';opacity:' + (x.s.out === x.s.total ? '.28' : '1') + '"></i>';
+    }).join('');
+
+    var legend = stats.map(function (x) {
+      return '<li><span class="dot" style="background:' + x.z.hex + '"></span>' + x.z.label +
+        '<b>' + x.s.have + '/' + x.s.total + '</b></li>';
+    }).join('');
+
+    var cards = stats.map(function (x) {
+      var p = pctOf(x.s.have, x.s.total);
+      return '<button type="button" class="zonecard" data-goto="' + x.z.id + '">' +
+        '<i class="magnet" aria-hidden="true"></i>' +
+        '<span class="zt"><em>' + x.z.emoji + '</em>' + x.z.label + '</span>' +
+        '<span class="zc">' + x.s.have + '<small> / ' + x.s.total + '개</small></span>' +
+        '<span class="zbar"><i style="width:' + p + '%;background:' + x.z.hex + '"></i></span>' +
+        '</button>';
+    }).join('');
+
+    var scored = RECIPES.map(function (r) { return { r: r, m: readiness(r) }; });
+    var readyNow = scored.filter(function (x) { return x.m.pct === 100; });
+    var mini = readyNow.slice(0, 3).map(function (x) {
+      return '<button type="button" class="mini" data-cook="' + x.r.num + '">' +
+        '<span class="mini-num">' + x.r.num + '</span>' +
+        '<span class="mini-t">' + esc(x.r.title) + '</span>' +
+        '<span class="mini-p">' + x.m.pct + '%</span>' +
+        '</button>';
+    }).join('');
+
+    var cookBlock = readyNow.length
+      ? '<section><div class="sect-h"><h2>🍳 지금 바로 만들 수 있어요</h2>' +
+          '<button type="button" class="more" data-goto="cook">요리 25개 전체</button></div>' +
+          '<div class="card">' + mini + '</div></section>'
+      : '<section><div class="sect-h"><h2>🍳 지금 바로 만들 수 있는 요리</h2></div>' +
+          '<div class="card"><div class="empty"><span class="ee">🧺</span>아직 재료가 모자라요.<br>추천 요리 탭에서 뭐가 없는지 볼 수 있어요.</div></div></section>';
+
+    var outItems = state.items.filter(function (it) { return !it.have; });
+    var outBlock = outItems.length
+      ? '<section><div class="sect-h"><h2>🧾 소진 표시한 재료 ' + outItems.length + '</h2>' +
+          '<span style="font-size:11.5px;color:#B0A497">눌러서 되돌리기</span></div>' +
+          '<div class="card"><div class="outwrap">' +
+          outItems.map(function (it) {
+            var z = zoneById(it.zone);
+            return '<button type="button" class="chip ok restore" data-restore="' + esc(it.id) + '">' +
+              '<span aria-hidden="true">' + (z ? z.emoji : '•') + '</span> ' + esc(it.name) + '</button>';
+          }).join('') +
+          '</div></div></section>'
+      : '';
+
+    var savedTxt = state.savedAt
+      ? new Date(state.savedAt).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' }) + ' 저장됨'
+      : '아직 저장 전';
+
+    return '<section><div class="hero">' +
+        '<div class="hero-row">' +
+          '<div class="bignum"><strong>' + t.have + '</strong><span>개 보유</span></div>' +
+          '<div class="hero-tags">' +
+            '<span class="tag">전체 ' + t.total + '개</span>' +
+            '<span class="tag' + (t.out > 0 ? ' on' : '') + '">소진 ' + t.out + '개</span>' +
+          '</div>' +
+        '</div>' +
+        '<div class="segbar">' + seg + '</div>' +
+        '<ul class="legend">' + legend + '</ul>' +
+      '</div></section>' +
+
+      '<section><div class="zonegrid">' + cards + '</div></section>' +
+
+      cookBlock +
+      outBlock +
+
+      '<section><div class="sect-h"><h2>⚙️ 보드 관리</h2></div>' +
+        '<div class="card">' +
+          '<div class="setting"><div class="st-t"><b>자동 저장</b>' +
+            '<span>체크·추가·삭제한 내용은 이 기기 브라우저에 저장돼요 · ' + savedTxt + '</span></div></div>' +
+          '<div class="setting"><div class="st-t"><b>기본 목록 초기화</b>' +
+            '<span>노션에 정리된 원래 ' + defaultItems().length + '개 재료로 되돌려요</span></div>' +
+            '<button type="button" class="btn-ghost" data-reset="1">초기화</button></div>' +
+        '</div></section>' +
+      '<p class="footer-note">🍓 노션 「우리 집 냉장고 보드」와 함께 쓰는 우리 집 냉장고</p>';
+  }
+
+  /* ----- 구역별 ----- */
+  function viewZone(zoneId) {
+    var z = zoneById(zoneId);
+    if (!z) return '';
+    var items = state.items.filter(function (it) { return it.zone === zoneId; });
+    var have = items.filter(function (it) { return it.have; }).length;
+
+    var head = '<div class="zonehead" data-zone="' + z.id + '"><span class="zh-emoji" aria-hidden="true">' + z.emoji + '</span>' +
+      '<h2>' + z.label + '</h2>' +
+      '<span class="zh-meta">' + have + ' / ' + items.length + ' 보유</span></div>';
+
+    if (!items.length) {
+      return head + '<div class="card"><div class="empty"><span class="ee">' + z.emoji + '</span>' +
+        z.label + '이 비어 있어요.<br>아래 칸에 재료를 적어 추가해 보세요.</div></div>';
+    }
+
+    var order = [];
+    var groups = {};
+    items.forEach(function (it) {
+      if (!groups[it.group]) { groups[it.group] = []; order.push(it.group); }
+      groups[it.group].push(it);
+    });
+
+    var body = order.map(function (g) {
+      var list = groups[g];
+      var gh = list.filter(function (it) { return it.have; }).length;
+      var rows = list.map(function (it) {
+        return '<div class="item ' + (it.have ? 'have' : 'out') + '" data-item="' + esc(it.id) + '">' +
+          '<button type="button" class="rowmain" data-toggle="' + esc(it.id) + '" aria-pressed="' + (it.have ? 'true' : 'false') + '" aria-label="' + esc(it.name) + ' 보유 여부 바꾸기">' +
+            '<span class="check" aria-hidden="true">' + CHECK_SVG + '</span>' +
+            '<span class="name">' + esc(it.name) + '</span>' +
+          '</button>' +
+          '<button type="button" class="del" data-del="' + esc(it.id) + '" aria-label="' + esc(it.name) + ' 목록에서 삭제">' + X_SVG + '</button>' +
+        '</div>';
+      }).join('');
+      return '<section><div class="ghead" data-g="' + esc(g) + '">' + esc(g) +
+        '<em>' + gh + '/' + list.length + '</em></div>' +
+        '<div class="card list-card">' + rows + '</div></section>';
+    }).join('');
+
+    return head + body;
+  }
+
+  /* ----- 추천 요리 ----- */
+  function recipeCard(r, m) {
+    var open = !!expanded[r.num];
+    var cls = 'recipe' + (open ? ' open' : '') + (m.pct === 100 ? ' p100' : (m.pct >= 70 ? ' p70' : ' p0'));
+    var pctCls = m.pct === 100 ? ' hi' : (m.pct >= 70 ? ' mid' : '');
+
+    var miss = m.missing.length
+      ? '<div class="rmiss">' + m.missing.map(function (name) {
+          return '<span class="chip">' + esc(name) + ' 없음</span>';
+        }).join('') + '</div>'
+      : '<div class="rmiss"><span class="chip ok">✓ 재료 모두 있어요</span></div>';
+
+    var mats = r.mats.map(function (mt) {
+      return '<div class="mat">' + (r.mats.length > 1 && mt.label ? '<span class="mlabel">' + esc(mt.label) + '</span>' : '') +
+        '<p>' + esc(mt.text) + '</p></div>';
+    }).join('');
+
+    var steps = r.steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('');
+
+    var body = '<div class="rbody"><div class="rbody-in"><div class="rbody-c">' +
+      '<div class="rblock"><h4>🧺 재료</h4>' + mats + '</div>' +
+      '<div class="rblock"><h4>👩‍🍳 조리 순서</h4><ol class="steps">' + steps + '</ol></div>' +
+      '<div class="point"><span aria-hidden="true">💡</span><p>' + esc(r.point) + '</p></div>' +
+      '</div></div></div>';
+
+    return '<article class="' + cls + '" data-recipe="' + r.num + '">' +
+      '<button type="button" class="rhead" data-rhead="' + r.num + '" aria-expanded="' + (open ? 'true' : 'false') + '">' +
+        '<span class="rnum">' + r.num + '</span>' +
+        '<span class="rtext"><span class="rt">' + esc(r.title) + '</span>' +
+        '<span class="rs">' + esc(r.sub) + '</span></span>' +
+        '<span class="rpct' + pctCls + '">' + m.pct + '%</span>' +
+      '</button>' +
+      '<div class="rmatch"><i style="width:' + m.pct + '%"></i></div>' +
+      miss + body +
+      '</article>';
+  }
+
+  function viewCook() {
+    var scored = RECIPES.map(function (r) { return { r: r, m: readiness(r) }; });
+    scored.sort(function (a, b) { return (b.m.pct - a.m.pct) || (a.r.num - b.r.num); });
+
+    var full = scored.filter(function (x) { return x.m.pct === 100; });
+    var near = scored.filter(function (x) { return x.m.pct >= 70 && x.m.pct < 100; });
+    var far = scored.filter(function (x) { return x.m.pct < 70; });
+
+    var intro = '<div class="callout"><span class="co-ico" aria-hidden="true">🍳</span>' +
+      '<p>지금 <b>보유 체크된 재료</b>로 계산했어요. 소금·기름·고춧가루 같은 기본 양념은 집에 있다고 보고 있어요. ' +
+      '재료를 체크하거나 풀면 순서가 바로 바뀝니다.</p></div>';
+
+    var sum = '<section><div class="hero" style="padding:16px 18px">' +
+      '<div class="hero-row"><div class="bignum" style="align-items:baseline"><strong>' + full.length + '</strong>' +
+      '<span>개는 지금 바로 가능</span></div>' +
+      '<div class="hero-tags"><span class="tag">요리 ' + RECIPES.length + '개</span></div></div>' +
+      '<ul class="legend" style="grid-template-columns:1fr">' +
+        '<li><span class="dot" style="background:' + 'var(--green)' + '"></span>바로 가능<b>' + full.length + '</b></li>' +
+        '<li><span class="dot" style="background:#E3A24F"></span>거의 다 됨<b>' + near.length + '</b></li>' +
+        '<li><span class="dot" style="background:#CFC2B3"></span>재료 더 필요<b>' + far.length + '</b></li>' +
+      '</ul></div></section>';
+
+    function block(title, list, note) {
+      if (!list.length) return '';
+      return '<section><div class="sect-h"><h2>' + title + ' <span style="font-weight:700;font-size:12px;color:#A79C92">' + list.length + '</span></h2></div>' +
+        (note ? '<p style="margin:-2px 2px 9px;font-size:12px;color:#9A8D80">' + note + '</p>' : '') +
+        list.map(function (x) { return recipeCard(x.r, x.m); }).join('') + '</section>';
+    }
+
+    var tips = '<section><details class="tips"><summary>🗓️ 이번 주 재료 소진 순서' +
+      '<span class="chev" aria-hidden="true">▾</span></summary><div class="tips-body"><ol>' +
+      TIPS.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') +
+      '</ol></div></details></section>';
+
+    return intro + sum +
+      block('✅ 지금 바로 만들 수 있어요', full, '핵심 재료가 모두 있어요') +
+      block('🔸 거의 다 됐어요', near, '한두 가지만 채우면 돼요') +
+      block('🛒 재료가 더 필요해요', far) +
+      tips;
+  }
+
+  /* =========================================================
+     6. 동작
+     ========================================================= */
+  function toggleItem(id) {
+    var it = itemById(id);
+    if (!it) return;
+    it.have = !it.have;
+    save();
+
+    if (tab === 'all' || tab === 'cook') { render({ keepScroll: true }); return; }
+
+    var row = view.querySelector('[data-item="' + id + '"]');
+    if (row) {
+      row.className = 'item ' + (it.have ? 'have' : 'out');
+      var btn = row.querySelector('.rowmain');
+      if (btn) btn.setAttribute('aria-pressed', it.have ? 'true' : 'false');
+    }
+    syncHeader();
+    syncTabs();
+    var meta = view.querySelector('.zh-meta');
+    if (meta) {
+      var s = zoneStats(tab);
+      meta.textContent = s.have + ' / ' + s.total + ' 보유';
+    }
+    var g = it.group;
+    var list = state.items.filter(function (x) { return x.zone === tab && x.group === g; });
+    var gh = list.filter(function (x) { return x.have; }).length;
+    var heads = view.querySelectorAll('.ghead');
+    for (var i = 0; i < heads.length; i++) {
+      if (heads[i].getAttribute('data-g') === g) {
+        var em = heads[i].querySelector('em');
+        if (em) em.textContent = gh + '/' + list.length;
+        break;
+      }
+    }
+  }
+
+  function addItem(zone, rawName) {
+    var name = String(rawName || '').replace(/\s+/g, ' ').trim();
+    if (!name) { toast('재료 이름을 적어 주세요'); return; }
+    if (name.length > 40) name = name.slice(0, 40);
+    var z = zoneById(zone);
+    if (!z) return;
+
+    var dup = null;
+    for (var i = 0; i < state.items.length; i++) {
+      if (state.items[i].zone === zone && state.items[i].name === name) { dup = state.items[i]; break; }
+    }
+    if (dup) {
+      dup.have = true;
+      save();
+      render({ keepScroll: true });
+      toast('이미 있는 재료예요 · 보유로 표시했어요');
+      return;
+    }
+
+    var id = 'c' + Date.now().toString(36) + Math.floor(Math.random() * 1000).toString(36);
+    state.items.push({ id: id, zone: zone, group: CUSTOM_GROUP, name: name, have: true, custom: true });
+    save();
+    render({ keepScroll: true });
+    addName.value = '';
+    toast(z.label + '에 「' + name + '」 추가했어요');
+  }
+
+  var lastDeleted = null;
+
+  function deleteItem(id) {
+    var idx = -1;
+    for (var i = 0; i < state.items.length; i++) if (state.items[i].id === id) { idx = i; break; }
+    if (idx < 0) return;
+    var removed = state.items[idx];
+    state.items.splice(idx, 1);
+    lastDeleted = { item: removed, index: idx };
+    save();
+    render({ keepScroll: true });
+    toast('「' + removed.name + '」 삭제했어요', '실행 취소', function () {
+      if (!lastDeleted) return;
+      var at = Math.min(lastDeleted.index, state.items.length);
+      state.items.splice(at, 0, lastDeleted.item);
+      lastDeleted = null;
+      save();
+      render({ keepScroll: true });
+      toast('되돌렸어요');
+    });
+  }
+
+  function resetAll() {
+    var ok = window.confirm('처음 목록으로 되돌릴까요?\n\n체크한 상태, 새로 추가한 재료, 지운 재료가 모두 사라지고\n노션에 정리된 ' + defaultItems().length + '개 재료로 돌아가요.');
+    if (!ok) return;
+    state.items = defaultItems();
+    try { localStorage.removeItem(STORE_KEY); } catch (e) {}
+    save();
+    tab = 'all';
+    render();
+    toast('기본 목록으로 되돌렸어요');
+  }
+
+  var toastTimer = null;
+  function toast(msg, actionLabel, action) {
+    toastEl.innerHTML = '';
+    var span = document.createElement('span');
+    span.textContent = msg;
+    toastEl.appendChild(span);
+    if (actionLabel) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = actionLabel;
+      b.addEventListener('click', function () {
+        hideToast();
+        if (action) action();
+      });
+      toastEl.appendChild(b);
+    }
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(hideToast, actionLabel ? 6000 : 2300);
+  }
+  function hideToast() {
+    toastEl.classList.remove('show');
+    clearTimeout(toastTimer);
+  }
+
+  /* =========================================================
+     7. 이벤트
+     ========================================================= */
+  function init() {
+    view = document.getElementById('view');
+    subline = document.getElementById('subline');
+    meterFill = document.getElementById('meterFill');
+    tabsEl = document.getElementById('tabs');
+    composer = document.getElementById('composer');
+    addZone = document.getElementById('addZone');
+    addName = document.getElementById('addName');
+    toastEl = document.getElementById('toast');
+
+    load();
+    buildTabs();
+    render();
+
+    tabsEl.addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-tab]');
+      if (!btn) return;
+      var next = btn.getAttribute('data-tab');
+      if (next === tab) return;
+      tab = next;
+      render();
+    });
+
+    view.addEventListener('click', function (e) {
+      var goto = e.target.closest('[data-goto]');
+      if (goto) {
+        tab = goto.getAttribute('data-goto');
+        render();
+        return;
+      }
+      var cook = e.target.closest('[data-cook]');
+      if (cook) {
+        tab = 'cook';
+        expanded[cook.getAttribute('data-cook')] = true;
+        render();
+        var card = view.querySelector('[data-recipe="' + cook.getAttribute('data-cook') + '"]');
+        if (card) card.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        return;
+      }
+      var restore = e.target.closest('[data-restore]');
+      if (restore) {
+        toggleItem(restore.getAttribute('data-restore'));
+        return;
+      }
+      var del = e.target.closest('[data-del]');
+      if (del) {
+        deleteItem(del.getAttribute('data-del'));
+        return;
+      }
+      var head = e.target.closest('[data-rhead]');
+      if (head) {
+        var n = head.getAttribute('data-rhead');
+        expanded[n] = !expanded[n];
+        var art = head.closest('.recipe');
+        var isOpen = !!expanded[n];
+        art.className = art.className.replace(/\s*open/, '') + (isOpen ? ' open' : '');
+        head.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        return;
+      }
+      var reset = e.target.closest('[data-reset]');
+      if (reset) { resetAll(); return; }
+      var row = e.target.closest('[data-toggle]');
+      if (row) { toggleItem(row.getAttribute('data-toggle')); return; }
+    });
+
+    composer.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var zone = tab !== 'all' && zoneById(tab) ? tab : addZone.value;
+      addItem(zone, addName.value);
+    });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+</body>
+</html>
