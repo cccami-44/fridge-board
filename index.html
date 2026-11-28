@@ -558,10 +558,6 @@
     margin:11px 0 0;font-size:12.5px;line-height:1.58;color:#6C7B61;
     word-break:keep-all;position:relative;z-index:1;
   }
-  .meal-hero .mascot{
-    position:absolute;right:-10px;bottom:-30px;font-size:60px;line-height:1;
-    opacity:.10;transform:rotate(-8deg);pointer-events:none;
-  }
 
   .day-list{display:flex;flex-direction:column;gap:8px}
   .day-card{
@@ -1723,7 +1719,6 @@
     var dishCount = MEALPLAN.days.reduce(function (n, d) { return n + d.menus.length; }, 0);
 
     var hero = '<section><div class="meal-hero">' +
-        '<span class="mascot" aria-hidden="true">🍳</span>' +
         '<div class="mh-head">' +
           '<span class="mh-emoji" aria-hidden="true">🗓️</span>' +
           '<div class="mh-t"><b>다음 주 저녁 식단</b><span>' + esc(MEALPLAN.range) + ' · ' + dishCount + '가지</span></div>' +
