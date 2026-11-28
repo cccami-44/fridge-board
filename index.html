@@ -587,7 +587,7 @@
 
   var BASE = [
     { zone: 'fridge', group: '🥗 채소·버섯', items: [
-      ['baechu',   '배추 4포기'],
+      ['baechu',   '배추 3포기'],
       ['daepa',    '파(대파)'],
       ['yangpa',   '양파'],
       ['danggeun', '당근'],
@@ -598,6 +598,9 @@
       ['paengi',   '팽이버섯'],
       ['gochu',    '고추(초록)'],
       ['sangchu',  '잎채소(상추) 1봉']
+    ]},
+    { zone: 'fridge', group: '🍎 과일', items: [
+      ['gam', '감']
     ]},
     { zone: 'fridge', group: '🥚 계란·두부', items: [
       ['gyeran', '계란'],
@@ -616,8 +619,9 @@
       ['vn_noodle', 'CJ 베트남 쌀국수(유통기한 2027.01.29)']
     ]},
     { zone: 'fridge', group: '🐟 건어물·육수', items: [
-      ['hwangtae',  '황태채(명태 건어포 150g)'],
-      ['dongchimi', '동치미 육수']
+      ['hwangtae',    '황태채(명태 건어포 150g)'],
+      ['dongchimi',   '동치미 육수'],
+      ['gobchangkim', '곱창김']
     ]},
 
     { zone: 'freezer', group: '🥩 고기·해산물', items: [
@@ -669,9 +673,17 @@
       ['goguma', '고구마']
     ]},
     { zone: 'room', group: '🥫 통조림·캔', items: [
-      ['spam',     '스팸'],
+      ['spam',      '스팸'],
       ['golbaengi', '골뱅이'],
-      ['chamchi',  '참치']
+      ['chamchi',   '참치캔 9개'],
+      ['richam',    '리챔 1개'],
+      ['fruitcan',  '과일통조림 3개']
+    ]},
+    { zone: 'room', group: '🍥 김·건어물', items: [
+      ['jomikim', '조미김']
+    ]},
+    { zone: 'room', group: '🍛 간편식·레토르트', items: [
+      ['curry3', '3분카레 6개']
     ]},
     { zone: 'room', group: '🍅 소스·양념', items: [
       ['spag_sauce', '스파게티 소스']
@@ -738,7 +750,7 @@
     {
       num: 4,
       title: '배추된장국',
-      sub: '배추 4포기라 부담 없이',
+      sub: '배추 3포기라 부담 없이',
       need: ['baechu', 'dubu', 'doenjang', 'daepa', 'yangpa'],
       mats: [{ label: '재료', text: '배추 3~4잎, 두부 1/2모, 된장 1큰술, 대파 1대, 양파 1/2개, 다진 마늘 약간(선택), 물 600ml' }],
       steps: [
@@ -1063,8 +1075,8 @@
   ];
 
   var TIPS = [
-    '배추 4포기 중 1포기는 겉절이로 바로, 1포기는 된장국·볶음용으로 썰어 두기',
-    '남은 2포기는 김치 담그거나 절여서 냉장 보관',
+    '배추 3포기 중 1포기는 겉절이로 바로, 1포기는 된장국·볶음용으로 썰어 두기',
+    '남은 1포기는 김치 담그거나 절여서 냉장 보관',
     '새우·손질 오징어는 오늘·내일 요리에 쓰고, 한 번 녹인 것은 다시 얼리지 않기',
     '얼린 육수와 냉동만두는 만둣국으로 먼저, 두부는 김치찌개·된장국에 나눠 쓰기',
     '계란은 계란찜·볶음밥·만둣국에 나눠 쓰고 남으면 삶아 두기',
@@ -1073,14 +1085,16 @@
     '등갈비는 주말에 김치찜으로 한 번에 익혀 이틀 나눠 먹고, 남은 국물은 볶음밥이나 라면 사리에 쓰기',
     '보리굴비·가자미는 먹기 하루 전 냉장실로 옮겨 해동하고, 오뎅은 데쳐 국물과 볶음으로 나눠 쓰기',
     '멸치는 다시 내서 기본 육수로 쓰고 남은 것은 볶음으로, 호박 소분과 단호박은 전·찜으로 먼저 쓰기',
-    '실온 재료는 감자부터 — 감자는 싹이 나기 전에 볶음·조림으로 쓰고, 스팸·참치·골뱅이는 개봉하면 냉장 보관, 밀가루·부침가루는 부침개로, 국수·파스타면·쌀국수는 유통기한 긴 순으로 뒤에 쓰기'
+    '실온 재료는 감자부터 — 감자는 싹이 나기 전에 볶음·조림으로 쓰고, 스팸·참치·골뱅이는 개봉하면 냉장 보관, 밀가루·부침가루는 부침개로, 국수·파스타면·쌀국수는 유통기한 긴 순으로 뒤에 쓰기',
+    '참치캔 9개·리챔·3분카레·과일통조림은 오래 가니 뒤로 미루고, 곱창김·조미김은 개봉하면 밀봉해 냉장 보관, 감은 무르기 전에 먼저 먹기'
   ];
 
   /* =========================================================
      2. 상태 저장
      ========================================================= */
   var STORE_KEY = 'fridgeBoard.v1';
-  var DATA_REV = 2;   // 2 = 2026-11-27 노션 갱신(불족발 소진·도토리묵 추가)
+  var DATA_REV = 3;   // 3 = 2026-11-28 노션 갱신(배추 3포기·냉장실 감·곱창김, 실온 조미김·참치캔 9개·리챔·3분카레·과일통조림)
+                    // 2 = 2026-11-27 (불족발 소진·도토리묵 추가), 1 = 11-24 처음 배포
 
   function defaultItems() {
     var out = [];
@@ -1093,30 +1107,40 @@
   }
 
   /* 이 기기에 예전 목록이 저장돼 있으면, 새 재료는 채워 넣고
-     노션에서 바뀐 체크 상태만 반영한다(직접 추가·삭제한 것은 그대로 둔다). */
+     노션에서 바뀐 이름·체크 상태만 반영한다(직접 추가·삭제한 것은 그대로 둔다). */
   function migrate(rev) {
+    /* 1) 노션 기준 목록과 맞추기 — 빠진 재료는 넣고, 기본 재료의 이름·구역·분류는 노션 값으로 */
     BASE.forEach(function (sec) {
       sec.items.forEach(function (pair) {
-        var exists = false;
-        for (var i = 0; i < state.items.length; i++) {
-          if (state.items[i].id === pair[0]) { exists = true; break; }
+        var it = itemById(pair[0]);
+        if (it) {
+          if (!it.custom) { it.name = pair[1]; it.zone = sec.zone; it.group = sec.group; }
+          return;
         }
-        if (exists) return;
-        var obj = { id: pair[0], zone: sec.zone, group: sec.group, name: pair[1], have: pair[2] !== false, custom: false };
-        var at = -1;
-        var after = false;
-        for (var k = 0; k < sec.items.length; k++) {
-          if (sec.items[k][0] === pair[0]) { after = true; continue; }
-          if (!after) continue;
-          for (var j = 0; j < state.items.length; j++) {
-            if (state.items[j].id === sec.items[k][0]) { at = j; break; }
-          }
-          break;
-        }
-        if (at < 0) state.items.push(obj);
-        else state.items.splice(at, 0, obj);
+        state.items.push({ id: pair[0], zone: sec.zone, group: sec.group, name: pair[1], have: pair[2] !== false, custom: false });
       });
     });
+
+    /* 2) 화면 순서를 노션 순서대로 — 직접 추가한 재료는 각 구역 끝에 그대로 둔다 */
+    var rank = {};
+    var n = 0;
+    BASE.forEach(function (sec) {
+      sec.items.forEach(function (pair) { rank[pair[0]] = n++; });
+    });
+    var mine = [];
+    var rest = [];
+    state.items.forEach(function (it, i) {
+      it.__i = i;
+      (it.custom ? mine : rest).push(it);
+    });
+    rest.sort(function (a, b) {
+      var ra = rank[a.id] === undefined ? 1e9 : rank[a.id];
+      var rb = rank[b.id] === undefined ? 1e9 : rank[b.id];
+      return (ra - rb) || (a.__i - b.__i);
+    });
+    mine.sort(function (a, b) { return a.__i - b.__i; });
+    state.items = rest.concat(mine);
+    state.items.forEach(function (it) { delete it.__i; });
 
     if (rev < 2) {
       var b = itemById('buljokbal');
