@@ -160,6 +160,10 @@
     background:linear-gradient(180deg,#FFF3F7,#FFE3ED);
     border-color:#F8C4D6;color:#C24F74;box-shadow:0 2px 0 #F3B9CE, inset 0 1px 0 #fff;
   }
+  .tab[data-tab="meal"].on{
+    background:linear-gradient(180deg,#F7FDF3,#E4F6DA);
+    border-color:#C6E7B6;color:#43823A;box-shadow:0 2px 0 #BCE2AA, inset 0 1px 0 #fff;
+  }
   .tab:active{transform:translateY(2px);box-shadow:none}
 
   /* ---------- 본문 ---------- */
@@ -527,6 +531,126 @@
   }
   .toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 
+  /* ---------- 식단표 ---------- */
+  .meal-hero{
+    position:relative;overflow:hidden;
+    background:
+      radial-gradient(120% 100% at 100% 0%, #E9F8DF 0%, #F7FDF2 48%, #FFFEFA 100%);
+    border:1.5px solid #DCEFD0;border-radius:26px;padding:16px 17px 15px;
+    box-shadow:0 2px 0 #D8EEC9, 0 18px 30px -26px rgba(90,150,70,.55);
+  }
+  .meal-hero .mh-head{display:flex;align-items:center;gap:11px;position:relative;z-index:1}
+  .meal-hero .mh-emoji{
+    flex:0 0 auto;font-size:20px;line-height:1;width:40px;height:40px;border-radius:14px;
+    display:grid;place-items:center;
+    background:linear-gradient(160deg,#F9FEF4,#E6F7DC);
+    box-shadow:inset 0 1px 0 #fff, 0 2px 0 #CDE9BE;
+  }
+  .meal-hero .mh-t{flex:1;min-width:0}
+  .meal-hero .mh-t b{display:block;font-size:16.5px;font-weight:800;letter-spacing:-.035em;color:#31402B;line-height:1.3}
+  .meal-hero .mh-t span{display:block;margin-top:3px;font-size:11.5px;font-weight:800;color:#7E8F73;font-variant-numeric:tabular-nums}
+  .meal-hero .mh-badge{
+    flex:0 0 auto;font-size:10.5px;font-weight:800;color:#4B8B3D;white-space:nowrap;
+    background:linear-gradient(180deg,#FFFFFF,#F5FCEE);border:1.5px solid #D9EDC9;
+    border-radius:99px;padding:4px 9px;box-shadow:0 1px 0 #E0F0D2;
+  }
+  .meal-hero .mh-note{
+    margin:11px 0 0;font-size:12.5px;line-height:1.58;color:#6C7B61;
+    word-break:keep-all;position:relative;z-index:1;
+  }
+  .meal-hero .mascot{
+    position:absolute;right:-10px;bottom:-30px;font-size:60px;line-height:1;
+    opacity:.10;transform:rotate(-8deg);pointer-events:none;
+  }
+
+  .day-list{display:flex;flex-direction:column;gap:8px}
+  .day-card{
+    display:flex;gap:11px;padding:12px 13px 12px 12px;border-radius:18px;
+    background:linear-gradient(180deg,#FFFFFF,#FFFDF8);
+    border:1.5px solid #F2E9DC;
+    box-shadow:0 2px 0 rgba(203,175,141,.14);
+  }
+  .day-card .dleft{flex:0 0 auto;width:44px;display:flex;flex-direction:column;align-items:center;gap:3px}
+  .day-card .dow-b{
+    width:30px;height:30px;border-radius:11px;display:grid;place-items:center;
+    font-size:13px;font-weight:800;color:#54764A;letter-spacing:-.02em;
+    background:linear-gradient(180deg,#F8FDF4,#E7F5DE);border:1px solid #DDEDD1;
+    box-shadow:0 2px 0 #D7EAC9, inset 0 1px 0 #fff;
+  }
+  .day-card.wknd .dow-b{
+    background:linear-gradient(180deg,#FFF8F1,#FCE9DA);border-color:#F7DEC9;color:#B2673F;
+    box-shadow:0 2px 0 #F4D9C2, inset 0 1px 0 #fff;
+  }
+  .day-card .ddate{font-size:10.5px;font-weight:800;color:#A99C8B;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+  .day-card .tchip{
+    font-style:normal;font-size:9.5px;font-weight:800;color:#3F8235;white-space:nowrap;
+    background:linear-gradient(180deg,#F4FDEC,#E1F5D4);border:1px solid #C9E8B7;
+    border-radius:99px;padding:1px 5px;line-height:1.5;
+  }
+  .day-card .dbody{flex:1;min-width:0;padding-top:1px}
+  .day-card .dmenus{display:flex;flex-wrap:wrap;gap:5px}
+  .day-card .dmenus span{
+    font-size:12.5px;font-weight:700;color:#41382F;line-height:1.35;letter-spacing:-.02em;
+    background:linear-gradient(180deg,#FFFDF8,#FCF6EB);border:1px solid #F2E8D9;
+    padding:4px 9px;border-radius:11px;word-break:keep-all;
+    box-shadow:0 1px 0 #F7EEE2;
+  }
+  .day-card .dprep{
+    display:flex;gap:5px;align-items:flex-start;margin:8px 0 0;
+    font-size:11.5px;line-height:1.5;color:#8B7D6C;word-break:keep-all;
+  }
+  .day-card .dprep i{font-style:normal;line-height:1.45}
+  .day-card.today{
+    border-color:#C3E5B2;background:linear-gradient(180deg,#FCFFF8,#F1FBEA);
+    box-shadow:0 2px 0 #CDE9BE;
+  }
+
+  .meal-list{display:flex;flex-direction:column}
+  .meal-list .mrow{display:flex;align-items:center;gap:9px;padding:11px 14px;min-height:44px}
+  .meal-list .mrow + .mrow{border-top:1.5px dashed #F5EADC}
+  .meal-list .mk{flex:0 0 auto;font-size:14px;line-height:1.3}
+  .meal-list .mt{flex:1;min-width:0;font-size:13.5px;font-weight:700;color:#3B332C;letter-spacing:-.02em;word-break:keep-all}
+  .meal-list .mn{flex:0 0 auto;font-size:11.5px;font-weight:700;color:#A3958A;text-align:right;word-break:keep-all;max-width:52%}
+
+  .thaw-list{display:flex;flex-direction:column}
+  .thaw{display:flex;gap:10px;padding:12px 14px;align-items:flex-start}
+  .thaw + .thaw{border-top:1.5px dashed #EDF3E6}
+  .thaw .tw{
+    flex:0 0 auto;font-size:10.5px;font-weight:800;color:#4E7C9E;white-space:nowrap;
+    background:linear-gradient(180deg,#F6FBFF,#E7F3FE);border:1px solid #D3E7F8;
+    border-radius:9px;padding:3px 7px;line-height:1.5;font-variant-numeric:tabular-nums;
+    box-shadow:0 1px 0 #DCEBF8;margin-top:1px;
+  }
+  .thaw .tb{flex:1;min-width:0}
+  .thaw .tb b{display:block;font-size:12.5px;font-weight:700;color:#40382F;line-height:1.5;letter-spacing:-.02em;word-break:keep-all}
+  .thaw .tb em{display:block;margin-top:2px;font-style:normal;font-size:11px;font-weight:700;color:#9A8D80;word-break:keep-all}
+
+  .meal-tip{
+    display:flex;gap:8px;margin:0 0 4px;padding:12px 14px;border-radius:16px;
+    background:linear-gradient(180deg,#FFFCF1,#FFF7E2);border:1.5px solid #F7EAD0;
+    font-size:12px;line-height:1.6;color:#7C6647;word-break:keep-all;
+  }
+  .meal-tip span{flex:0 0 auto;font-size:13px}
+
+  /* 전체 탭의 식단 미리보기 */
+  .mealpeek{
+    display:flex;gap:7px;overflow-x:auto;width:100%;padding:12px;border-radius:20px;
+    background:linear-gradient(180deg,#FFFFFF,#FFFDF8);border:1.5px solid #EFF3E6;
+    box-shadow:var(--shadow);scrollbar-width:none;-ms-overflow-style:none;
+    -webkit-overflow-scrolling:touch;
+  }
+  .mealpeek::-webkit-scrollbar{display:none}
+  .mealpeek .mp{
+    flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-start;gap:3px;
+    padding:8px 10px;border-radius:14px;max-width:120px;
+    background:linear-gradient(180deg,#FBFFF8,#F3FBED);border:1px solid #E5F1DB;
+    font-size:11.5px;font-weight:700;color:#4C443C;line-height:1.4;word-break:keep-all;
+    text-align:left;
+  }
+  .mealpeek .mp b{font-size:10.5px;font-weight:800;color:#5F8B4F;letter-spacing:-.01em}
+  .mealpeek .mp.wknd{background:linear-gradient(180deg,#FFFCF7,#FDF2E6);border-color:#F6E4D0}
+  .mealpeek .mp.wknd b{color:#B0673F}
+
   /* ---------- 꼬리말 ---------- */
   .footer-note{
     margin:18px 0 4px;text-align:center;font-size:11.5px;font-weight:600;color:#B5A492;
@@ -548,7 +672,7 @@
       </div>
     </div>
     <div class="meter" aria-hidden="true"><i id="meterFill" style="width:100%"></i></div>
-    <nav class="tabs" id="tabs" aria-label="냉장고 구역"></nav>
+    <nav class="tabs" id="tabs" aria-label="냉장고 보드 탭"></nav>
   </header>
 
   <main id="view" role="main"></main>
@@ -1093,7 +1217,8 @@
      2. 상태 저장
      ========================================================= */
   var STORE_KEY = 'fridgeBoard.v1';
-  var DATA_REV = 3;   // 3 = 2026-11-28 노션 갱신(배추 3포기·냉장실 감·곱창김, 실온 조미김·참치캔 9개·리챔·3분카레·과일통조림)
+  var DATA_REV = 4;   // 4 = 2026-11-28 🗓️ 식단표 탭(11/30~12/6) 추가
+                      // 3 = 2026-11-28 노션 갱신(배추 3포기·냉장실 감·곱창김, 실온 조미김·참치캔 9개·리챔·3분카레·과일통조림)
                     // 2 = 2026-11-27 (불족발 소진·도토리묵 추가), 1 = 11-24 처음 배포
 
   function defaultItems() {
@@ -1255,6 +1380,7 @@
      ========================================================= */
   var TABS = [
     { id: 'all',    label: '전체',        emoji: '📋' },
+    { id: 'meal',   label: '식단표',      emoji: '🗓️' },
     { id: 'fridge', label: '냉장실',      emoji: '🧊' },
     { id: 'freezer',label: '냉동고',      emoji: '❄️' },
     { id: 'kimchi', label: '김치냉장고',  emoji: '🫙' },
@@ -1268,7 +1394,7 @@
 
   function buildTabs() {
     tabsEl.innerHTML = TABS.map(function (t) {
-      var count = t.id === 'cook' ? '' : '<span class="tnum" data-count="' + t.id + '"></span>';
+      var count = (t.id === 'cook' || t.id === 'meal') ? '' : '<span class="tnum" data-count="' + t.id + '"></span>';
       return '<button type="button" class="tab" role="tab" data-tab="' + t.id + '" aria-selected="false">' +
         '<span aria-hidden="true">' + t.emoji + '</span>' + esc(t.label) + count +
         '</button>';
@@ -1308,9 +1434,10 @@
 
     if (tab === 'all') view.innerHTML = viewAll();
     else if (tab === 'cook') view.innerHTML = viewCook();
+    else if (tab === 'meal') view.innerHTML = viewMeal();
     else view.innerHTML = viewZone(tab);
 
-    var showComposer = tab !== 'cook';
+    var showComposer = tab !== 'cook' && tab !== 'meal';
     composer.className = 'composer' + (showComposer ? '' : ' hide');
     addZone.style.display = tab === 'all' ? '' : 'none';
     if (tab !== 'all' && zoneById(tab)) addZone.value = tab;
@@ -1363,6 +1490,16 @@
       : '<section><div class="sect-h"><h2>🍳 지금 바로 만들 수 있는 요리</h2></div>' +
           '<div class="card"><div class="empty"><span class="ee">🧺</span>아직 재료가 모자라요.<br>추천 요리 탭에서 뭐가 없는지 볼 수 있어요.</div></div></section>';
 
+    var mealBlock = '<section><div class="sect-h"><h2>🗓️ 다음 주 저녁 식단</h2>' +
+        '<button type="button" class="more" data-goto="meal">11/30~12/6 전체 보기</button></div>' +
+        '<button type="button" class="mealpeek" data-goto="meal" aria-label="다음 주 식단표 열기">' +
+          MEALPLAN.days.map(function (d) {
+            var wknd = d.dow === '토' || d.dow === '일';
+            return '<span class="mp' + (wknd ? ' wknd' : '') + '"><b>' + esc(d.dow) + ' ' + esc(d.date) + '</b>' +
+              esc(d.menus[0]) + '</span>';
+          }).join('') +
+        '</button></section>';
+
     var outItems = state.items.filter(function (it) { return !it.have; });
     var outBlock = outItems.length
       ? '<section><div class="sect-h"><h2>🧾 소진 표시한 재료 ' + outItems.length + '</h2>' +
@@ -1395,6 +1532,7 @@
       '<section><div class="zonegrid">' + cards + '</div></section>' +
 
       cookBlock +
+      mealBlock +
       outBlock +
 
       '<section><div class="sect-h"><h2>⚙️ 보드 관리</h2></div>' +
@@ -1527,6 +1665,116 @@
       block('🔸 거의 다 됐어요', near, '한두 가지만 채우면 돼요') +
       block('🛒 재료가 더 필요해요', far) +
       tips;
+  }
+
+  /* ----- 식단표 (노션「우리 집 냉장고 보드」 11/28 올린 11/30~12/6 저녁 식단) ----- */
+  var MEALPLAN = {
+    range: '11/30 월 ~ 12/6 일',
+    intro: '장보기 없이 지금 있는 재료로 짠 일곱 끼예요. 먼저 상할 재료가 있으면 그날끼리 순서를 바꿔 드셔도 괜찮아요.',
+    days: [
+      { dow: '월', date: '11/30', iso: '2026-11-30',
+        menus: ['배추된장국', '가자미구이', '도토리묵'],
+        prep: '11/29 밤 · 가자미 냉장 해동' },
+      { dow: '화', date: '12/1', iso: '2026-12-01',
+        menus: ['삼겹살 김치찌개', '파프리카 비엔나볶음'] },
+      { dow: '수', date: '12/2', iso: '2026-12-02',
+        menus: ['오징어볶음', '황태 팽이버섯국'] },
+      { dow: '목', date: '12/3', iso: '2026-12-03',
+        menus: ['새우 토마토 파스타', '단호박 찜'] },
+      { dow: '금', date: '12/4', iso: '2026-12-04',
+        menus: ['닭볶음탕', '배추전'],
+        prep: '12/3 밤 · 절단 닭 냉장 해동' },
+      { dow: '토', date: '12/5', iso: '2026-12-05',
+        menus: ['등갈비 김치찜', '육수 만둣국'],
+        prep: '12/4 밤 · 등갈비 해동, 아침에 찬물 30분 핏물' },
+      { dow: '일', date: '12/6', iso: '2026-12-06',
+        menus: ['보리굴비 구이', '감자채볶음', '곱창김·젓갈'],
+        prep: '12/5 밤 · 보리굴비 냉장 해동' }
+    ],
+    lunch: [
+      { k: '🍛', t: '3분카레', n: '6개' },
+      { k: '🍜', t: 'CJ 베트남 쌀국수', n: '2027.01.29까지' },
+      { k: '🍚', t: '참치마요 덮밥', n: '참치캔 + 마요네즈' },
+      { k: '🥟', t: '고기부추순대', n: '' },
+      { k: '🍗', t: '치킨너겟', n: '' }
+    ],
+    snacks: [
+      { k: '🍎', t: '감', n: '무르기 전에 먼저' },
+      { k: '🥫', t: '과일통조림', n: '3개' },
+      { k: '🍡', t: '쑥떡', n: '' },
+      { k: '🍨', t: '아이스크림', n: '' }
+    ],
+    thaw: [
+      { when: '11/29 밤', text: '가자미를 냉장실로 옮겨 해동', for: '11/30 월 저녁 가자미구이' },
+      { when: '12/3 밤', text: '절단 닭을 냉장실로 옮겨 해동', for: '12/4 금 저녁 닭볶음탕' },
+      { when: '12/4 밤', text: '등갈비를 냉장실로 옮겨 해동 → 다음 날 아침 찬물에 30분 담가 핏물 빼기', for: '12/5 토 저녁 등갈비 김치찜' },
+      { when: '12/5 밤', text: '보리굴비를 냉장실로 옮겨 해동', for: '12/6 일 저녁 보리굴비 구이' }
+    ],
+    tip: '생선은 한 번 녹인 것을 다시 얼리지 말고, 남으면 다음 날 간장 조림으로 돌려 드세요.'
+  };
+
+  function todayISO() {
+    var d = new Date();
+    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  }
+
+  function viewMeal() {
+    var today = todayISO();
+    var dishCount = MEALPLAN.days.reduce(function (n, d) { return n + d.menus.length; }, 0);
+
+    var hero = '<section><div class="meal-hero">' +
+        '<span class="mascot" aria-hidden="true">🍳</span>' +
+        '<div class="mh-head">' +
+          '<span class="mh-emoji" aria-hidden="true">🗓️</span>' +
+          '<div class="mh-t"><b>다음 주 저녁 식단</b><span>' + esc(MEALPLAN.range) + ' · ' + dishCount + '가지</span></div>' +
+          '<span class="mh-badge">장보기 없이</span>' +
+        '</div>' +
+        '<p class="mh-note">' + esc(MEALPLAN.intro) + '</p>' +
+      '</div></section>';
+
+    var days = MEALPLAN.days.map(function (d) {
+      var wknd = d.dow === '토' || d.dow === '일';
+      var isToday = d.iso === today;
+      return '<article class="day-card' + (wknd ? ' wknd' : '') + (isToday ? ' today' : '') + '">' +
+        '<div class="dleft"><span class="dow-b">' + esc(d.dow) + '</span>' +
+          '<span class="ddate">' + esc(d.date) + '</span>' +
+          (isToday ? '<em class="tchip">오늘</em>' : '') +
+        '</div>' +
+        '<div class="dbody"><div class="dmenus">' +
+          d.menus.map(function (m) { return '<span>' + esc(m) + '</span>'; }).join('') +
+        '</div>' +
+        (d.prep ? '<p class="dprep"><i aria-hidden="true">🧊</i>' + esc(d.prep) + '</p>' : '') +
+        '</div></article>';
+    }).join('');
+
+    function rows(list) {
+      return '<div class="card meal-list">' + list.map(function (r) {
+        return '<div class="mrow"><span class="mk" aria-hidden="true">' + r.k + '</span>' +
+          '<span class="mt">' + esc(r.t) + '</span>' +
+          (r.n ? '<span class="mn">' + esc(r.n) + '</span>' : '') +
+          '</div>';
+      }).join('') + '</div>';
+    }
+
+    var thaw = '<div class="card thaw-list">' + MEALPLAN.thaw.map(function (t) {
+      return '<div class="thaw"><span class="tw">' + esc(t.when) + '</span>' +
+        '<span class="tb"><b>' + esc(t.text) + '</b><em>→ ' + esc(t.for) + '</em></span></div>';
+    }).join('') + '</div>';
+
+    return hero +
+      '<section><div class="sect-h"><h2>🍽️ 요일별 저녁</h2>' +
+        '<span style="font-size:11.5px;font-weight:800;color:#A79C92">7끼</span></div>' +
+        '<div class="day-list">' + days + '</div></section>' +
+
+      '<section><div class="sect-h"><h2>🍜 주중 점심·비상식</h2></div>' + rows(MEALPLAN.lunch) + '</section>' +
+      '<section><div class="sect-h"><h2>🍎 후식·간식</h2></div>' + rows(MEALPLAN.snacks) + '</section>' +
+
+      '<section><div class="sect-h"><h2>🧊 전날 밤에 꺼내 둘 것</h2>' +
+        '<span style="font-size:11.5px;font-weight:800;color:#A79C92">' + MEALPLAN.thaw.length + '번</span></div>' +
+        thaw + '</section>' +
+
+      '<p class="meal-tip"><span aria-hidden="true">💡</span><span>' + esc(MEALPLAN.tip) + '</span></p>' +
+      '<p class="footer-note">🗓️ 노션「냉장고 보드」의 다음 주 저녁 식단표와 같아요</p>';
   }
 
   /* =========================================================
