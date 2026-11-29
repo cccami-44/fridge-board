@@ -715,10 +715,12 @@
       ['saesongi', '새송이버섯'],
       ['paprika',  '파프리카(빨강·노랑)'],
       ['oi',       '오이'],
-      ['aehobak',  '애호박'],
+      ['aehobak',  '애호박', false],
       ['paengi',   '팽이버섯'],
       ['gochu',    '청양고추'],
-      ['sangchu',  '잎채소(상추) 1봉']
+      ['kkennip',     '깻잎'],
+      ['yangbaechu',  '양배추 1/4'],
+      ['mumallaengi', '무말랭이']
     ]},
     { zone: 'fridge', group: '🍎 과일', items: [
       ['gam', '감']
@@ -757,7 +759,11 @@
       ['borigulbi', '보리굴비'],
       ['gul',       '굴'],
       ['ureong',    '우렁'],
-      ['dak',       '절단 닭']
+      ['dak',       '절단 닭'],
+      ['sundae',    '고기부추순대'],
+      ['icecream',  '아이스크림'],
+      ['ssuktteok', '쑥떡'],
+      ['bbang',     '빵']
     ]},
     { zone: 'freezer', group: '🍢 어묵·건어물', items: [
       ['odeng',    '오뎅'],
@@ -804,8 +810,9 @@
       ['fruitcan',  '과일통조림 3개']
     ]},
     { zone: 'room', group: '🍥 김·건어물', items: [
-      ['jomikim',  '조미김'],
-      ['kimjaban', '한식간장 김자반 (비비고)']
+      ['jomikim',   '조미김'],
+      ['geonmiyeok','건미역'],
+      ['kimjaban',  '한식간장 김자반 (비비고)']
     ]},
     { zone: 'room', group: '🍛 간편식·레토르트', items: [
       ['curry3', '3분카레 6개']
@@ -968,7 +975,7 @@
       num: 10,
       title: '오이무침 & 동치미 냉국',
       sub: '불 안 쓰는 시원한 반찬',
-      need: ['oi', 'gochu', 'dongchimi', 'sangchu'],
+      need: ['oi', 'gochu', 'dongchimi'],
       mats: [
         { label: '오이무침', text: '오이 2개, 소금 1/3큰술, 고춧가루 1큰술, 다진 마늘 1/2큰술, 식초 1큰술, 설탕 1/2큰술, 참기름·통깨, 청양고추 1개' },
         { label: '동치미 냉국', text: '동치미 육수 300ml, 오이·청양고추 채 썬 것, 잎채소, 얼음' },
@@ -985,7 +992,7 @@
       num: 11,
       title: 'CJ 베트남 쌀국수',
       sub: '유통기한 2027.01.29, 급할 때 한 그릇',
-      need: ['vn_noodle', 'sangchu', 'gochu', 'daepa'],
+      need: ['vn_noodle', 'gochu', 'daepa'],
       mats: [{ label: '재료', text: 'CJ 베트남 쌀국수 1봉, 물 400ml, 잎채소(상추) 한 줌, 청양고추 1/2개, 대파 약간, 식초나 라임 몇 방울(선택)' }],
       steps: [
         '물을 끓여 스프와 건더기를 먼저 넣기',
@@ -1013,7 +1020,7 @@
       num: 13,
       title: '보리굴비 구이 한 상',
       sub: '생선 하나로 밥상 차리기',
-      need: ['borigulbi', ['pakimchi', 'gatkimchi'], 'dubu', 'sangchu', 'ssal'],
+      need: ['borigulbi', ['pakimchi', 'gatkimchi'], 'dubu', 'ssal'],
       mats: [{ label: '재료', text: '보리굴비 2마리, 식용유나 참기름 약간, 파김치·갓김치, 두부 1/2모, 잎채소, 쌀밥(검은콩 한 숟가락 넣어도 좋아요)' }],
       steps: [
         '보리굴비는 굽기 10분 전 물에 살짝 적셔 겉의 소금기를 걷어내고 물기를 꼭 닦기',
@@ -1220,7 +1227,9 @@
      2. 상태 저장
      ========================================================= */
   var STORE_KEY = 'fridgeBoard.v1';
-  var DATA_REV = 7;   // 7 = 2026-11-29 배추 3포기 → 황금배추 1묶음(노션과 맞춤), 3포기 전제 문구 정리
+  var DATA_REV = 8;   // 8 = 2026-11-29 노션과 전체 동기화(깻잎·양배추·무말랭이·고기부추순대·아이스크림·쑥떡·빵·건미역 추가,
+                      //     애호박 미보유, 노션에 없는 잎채소(상추) 정리)
+                      // 7 = 2026-11-29 배추 3포기 → 황금배추 1묶음(노션과 맞춤), 3포기 전제 문구 정리
                       // 6 = 2026-11-29 고추(초록) → 청양고추 이름 정정
                       // 5 = 2026-11-29 노션 갱신(황금배추·생목살·김자반·진라면·열라면)
                       // 4 = 2026-11-28 🗓️ 식단표 탭(11/30~12/6) 추가
@@ -1240,6 +1249,13 @@
   /* 이 기기에 예전 목록이 저장돼 있으면, 새 재료는 채워 넣고
      노션에서 바뀐 이름·체크 상태만 반영한다(직접 추가·삭제한 것은 그대로 둔다). */
   function migrate(rev) {
+    /* 0) 노션에서 빼기로 한 재료는 목록에서 지운다(직접 추가한 재료는 그대로 둔다) */
+    var known = {};
+    BASE.forEach(function (sec) {
+      sec.items.forEach(function (pair) { known[pair[0]] = true; });
+    });
+    state.items = state.items.filter(function (it) { return it.custom || known[it.id]; });
+
     /* 1) 노션 기준 목록과 맞추기 — 빠진 재료는 넣고, 기본 재료의 이름·구역·분류는 노션 값으로 */
     BASE.forEach(function (sec) {
       sec.items.forEach(function (pair) {
@@ -1276,6 +1292,10 @@
     if (rev < 2) {
       var b = itemById('buljokbal');
       if (b) b.have = false;   // 11-27 노션에서 소진 표시
+    }
+    if (rev < 8) {
+      var a = itemById('aehobak');
+      if (a) a.have = false;   // 11-29 노션에서 미보유로 바뀜
     }
   }
 
