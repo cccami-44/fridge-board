@@ -715,10 +715,7 @@
       ['saesongi', '새송이버섯'],
       ['paprika',  '파프리카(빨강·노랑)'],
       ['oi',       '오이'],
-      ['aehobak',  '애호박', false],
-      ['paengi',   '팽이버섯', false],
       ['gochu',    '청양고추'],
-      ['kkennip',     '깻잎', false],
       ['yangbaechu',  '양배추 1/4'],
       ['mumallaengi', '무말랭이']
     ]},
@@ -729,9 +726,6 @@
     { zone: 'fridge', group: '🥚 계란·두부', items: [
       ['gyeran', '계란'],
       ['dubu',   '두부 (예당두부 380g, ~12/13)']
-    ]},
-    { zone: 'fridge', group: '🥩 고기', items: [
-      ['deungppyeo_f','돼지등뼈 (반 · 12/2 감자탕용)', false]
     ]},
     { zone: 'fridge', group: '🦑 젓갈·양념', items: [
       ['nakjijeot', '낙지젓갈'],
@@ -745,14 +739,11 @@
       ['caper', '케이퍼']
     ]},
     { zone: 'fridge', group: '🍱 반찬·간편식', items: [
-      ['buljokbal', '양념 불족발(매운맛)', false],
-      ['dotorimuk', '도토리묵', false],
       ['bienna',    '비엔나 소시지'],
       ['vn_noodle', 'CJ 베트남 쌀국수(유통기한 2027.01.29)']
     ]},
     { zone: 'fridge', group: '🐟 건어물·육수', items: [
       ['hwangtae',    '황태채(명태 건어포 150g)'],
-      ['dongchimi',   '동치미 육수', false],
       ['gobchangkim', '곱창김']
     ]},
 
@@ -762,7 +753,6 @@
       ['deungppyeo','돼지등뼈 (반)'],
       ['saewoo',    '새우'],
       ['ojingeo',   '손질 오징어'],
-      ['gajami',    '가자미', false],
       ['borigulbi', '보리굴비'],
       ['gul',       '굴'],
       ['ureong',    '우렁'],
@@ -816,11 +806,9 @@
     ]},
 
     { zone: 'room', group: '🥔 채소·구근', items: [
-      ['gamja',  '감자', false],
       ['goguma', '고구마']
     ]},
     { zone: 'room', group: '🥫 통조림·캔', items: [
-      ['spam',      '스팸', false],
       ['golbaengi', '골뱅이'],
       ['chamchi',   '참치캔 9개'],
       ['richam',    '리챔 오리지널 9캔 (340g×3 + 200g×6)'],
@@ -828,8 +816,7 @@
     ]},
     { zone: 'room', group: '🍥 김·건어물', items: [
       ['jomikim',   '조미김'],
-      ['geonmiyeok','건미역'],
-      ['kimjaban',  '한식간장 김자반 (비비고)', false]
+      ['geonmiyeok','건미역']
     ]},
     { zone: 'room', group: '🍛 간편식·레토르트', items: [
       ['curry3', '3분카레 6개']
@@ -1325,7 +1312,9 @@
      2. 상태 저장
      ========================================================= */
   var STORE_KEY = 'fridgeBoard.v1';
-  var DATA_REV = 15;  // 15 = 2026-12-03 노션과 동기화(소진 항목 정리, 양배추 1/4·무말랭이·그린 올리브·케이퍼 보유,
+  var DATA_REV = 16;  // 16 = 2026-12-04 소진 재료 11종(애호박·팽이버섯·깻잎·냉장 돼지등뼈·양념 불족발·도토리묵·동치미 육수·
+                      //     가자미·감자·스팸·한식간장 김자반)을 목록에서 완전히 삭제 — 재료 80종 전부 보유 100%
+                      // 15 = 2026-12-03 노션과 동기화(소진 항목 정리, 양배추 1/4·무말랭이·그린 올리브·케이퍼 보유,
                       //     생목살 624g 냉동고 → 김치냉장고 300g(~12/4) 이동, 추천 27~30 추가
                       //     (생목살 김치찌개·닭볶음탕&배추전·양배추&무말랭이·올리브케이퍼 파스타), 소진 순서 12단계,
                       //     해동 안내 오늘(12/3 밤) 절단 닭 우선)
@@ -1402,34 +1391,9 @@
     state.items = rest.concat(mine);
     state.items.forEach(function (it) { delete it.__i; });
 
-    if (rev < 2) {
-      var b = itemById('buljokbal');
-      if (b) b.have = false;   // 11-27 노션에서 소진 표시
-    }
-    if (rev < 8) {
-      var a = itemById('aehobak');
-      if (a) a.have = false;   // 11-29 노션에서 미보유로 바뀜
-    }
-    if (rev < 9) {
-      /* 11-30 노션에서 소진 표시된 재료 */
-      ['dotorimuk', 'gajami', 'kimjaban', 'dongchimi'].forEach(function (id) {
-        var it = itemById(id);
-        if (it && !it.custom) it.have = false;
-      });
-    }
-    if (rev < 11) {
-      /* 12-01 노션에서 미보유로 바뀐 재료 */
-      var sp = itemById('spam');
-      if (sp && !sp.custom) sp.have = false;
-    }
-    if (rev < 14) {
-      /* 12-02 노션에서 소진 표시된 재료 — 감자는 감자탕에, 냉장 등뼈는 등뼈감자탕에 쓰고
-         팽이버섯·깻잎도 떨어져 체크가 풀려 있었음 */
-      ['deungppyeo_f', 'gamja', 'paengi', 'kkennip'].forEach(function (id) {
-        var it = itemById(id);
-        if (it && !it.custom) it.have = false;
-      });
-    }
+    /* rev 16(2026-12-04)부터는 소진 재료를 목록에 남기지 않고 지운다 — 위 0) 단계가 예전 목록에
+       남아 있던 그 재료들을 걸러 내고, 남은 재료의 보유 체크 상태와 직접 추가한 재료는 그대로 둔다.
+       (rev 2·8·9·11·14의 '소진 표시 켜기'는 지운 재료를 가리키므로 더 두지 않는다.) */
   }
 
   var state = { items: defaultItems(), savedAt: null, rev: DATA_REV };
@@ -1496,9 +1460,15 @@
     var it = itemById(id);
     return !!(it && it.have);
   }
+  /* rev 16에서 목록에서 지운 소진 재료 — 추천 요리의 '없음' 표시에 한글 이름만 남겨 둔다 */
+  var GONE_NAME = {
+    aehobak: '애호박', paengi: '팽이버섯', kkennip: '깻잎',
+    deungppyeo_f: '냉장 돼지등뼈', buljokbal: '양념 불족발', dotorimuk: '도토리묵',
+    dongchimi: '동치미 육수', gajami: '가자미', gamja: '감자', spam: '스팸', kimjaban: '한식간장 김자반'
+  };
   function nameOf(id) {
     var it = itemById(id);
-    return it ? it.name : id;
+    return it ? it.name : (GONE_NAME[id] || id);
   }
   function tally() {
     var total = state.items.length;
