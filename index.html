@@ -671,6 +671,91 @@
   .mealpeek .mp.wknd{background:linear-gradient(180deg,#FFFCF7,#FDF2E6);border-color:#F6E4D0}
   .mealpeek .mp.wknd b{color:#B0673F}
 
+  /* ---------- 메뉴 → 레시피 열기 ---------- */
+  .meal-hero .mh-hint{
+    display:inline-flex;align-items:center;gap:5px;margin:10px 0 0;
+    font-size:11.5px;font-weight:800;color:#4B8B3D;letter-spacing:-.01em;
+    background:rgba(255,255,255,.72);border:1.5px dashed #D9EDC9;border-radius:99px;
+    padding:4px 10px;position:relative;z-index:1;
+  }
+  .day-card .dmenus button.mchip{
+    display:inline-flex;align-items:center;gap:3px;max-width:100%;
+    font:inherit;font-size:12.5px;font-weight:700;color:#41382F;line-height:1.35;letter-spacing:-.02em;
+    background:linear-gradient(180deg,#FFFDF8,#FCF6EB);border:1px solid #F2E8D9;
+    padding:4px 9px;border-radius:11px;word-break:keep-all;cursor:pointer;
+    box-shadow:0 1px 0 #F7EEE2;
+    transition:transform .12s ease,box-shadow .12s ease,background .16s ease,border-color .16s ease;
+  }
+  .day-card .dmenus button.mchip .mgo{font-style:normal;font-size:10px;line-height:1;color:#C0AF97;margin-left:1px}
+  .day-card .dmenus button.mchip:active{transform:translateY(2px);box-shadow:none;background:linear-gradient(180deg,#FFF6EA,#FBEEDD)}
+  .day-card .dmenus button.mchip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .day-card.today .dmenus button.mchip{background:linear-gradient(180deg,#FFFFFF,#F6FDEE);border-color:#DCEFD0;box-shadow:0 1px 0 #E4F3D9}
+  .day-card.today .dmenus button.mchip .mgo{color:#96B486}
+  button.dprep.soup{
+    border:1.5px solid #D6EBDC;cursor:pointer;font-family:inherit;font-size:11px;font-weight:800;
+    color:#3F7A57;box-shadow:0 1px 0 #DCEFE2;
+    transition:transform .12s ease,box-shadow .12s ease,background .16s ease;
+  }
+  button.dprep.soup .mgo{font-style:normal;font-size:10px;line-height:1;color:#8FBBA0;margin-left:1px}
+  button.dprep.soup:active{transform:translateY(1px);box-shadow:none;background:#E2F3E8}
+  button.dprep.soup:focus-visible{outline:2px solid #7BC49B;outline-offset:2px}
+
+  /* ---------- 레시피 시트 (아래에서 올라오는 창) ---------- */
+  .rsheet{position:fixed;inset:0;z-index:70;visibility:hidden;pointer-events:none;transition:visibility 0s linear .28s}
+  .rsheet.show{visibility:visible;pointer-events:auto;transition-delay:0s}
+  .rsheet-bg{position:absolute;inset:0;background:rgba(58,44,32,.42);opacity:0;transition:opacity .2s ease}
+  .rsheet.show .rsheet-bg{opacity:1}
+  .rsheet-panel{
+    position:absolute;left:50%;bottom:0;width:100%;max-width:430px;
+    max-height:88vh;max-height:88dvh;display:flex;flex-direction:column;
+    transform:translateX(-50%) translateY(101%);
+    background:linear-gradient(180deg,#FFFDF8,#FFF8EE);
+    border:1.5px solid #F2E4D2;border-bottom:0;border-radius:24px 24px 0 0;
+    box-shadow:0 -16px 44px -18px rgba(90,64,40,.55);
+    padding-bottom:var(--safe-b);
+    transition:transform .26s cubic-bezier(.22,.9,.32,1);
+  }
+  .rsheet.show .rsheet-panel{transform:translateX(-50%) translateY(0)}
+  .rsheet-grab{flex:0 0 auto;width:40px;height:4px;border-radius:99px;background:#EBDCC8;margin:9px auto 3px}
+  .rsheet-head{flex:0 0 auto;display:flex;align-items:flex-start;gap:10px;padding:7px 15px 11px;border-bottom:1.5px dashed #F1E4D3}
+  .rsheet-num{
+    flex:0 0 auto;min-width:27px;height:27px;border-radius:10px;padding:0 6px;
+    background:linear-gradient(180deg,#F2FDF7,#DDF5E8);color:#2C8F5D;border:1px solid #C9EBD8;
+    font-size:12px;font-weight:800;display:grid;place-items:center;font-variant-numeric:tabular-nums;
+    box-shadow:0 1px 0 #BFE6D2;margin-top:1px;
+  }
+  .rsheet-tt{flex:1;min-width:0}
+  .rsheet-tt b{display:block;font-size:17px;font-weight:800;letter-spacing:-.035em;color:#2F2924;line-height:1.3;word-break:keep-all}
+  .rsheet-tt span{display:block;margin-top:4px;font-size:12px;color:#8E8275;line-height:1.45;word-break:keep-all}
+  .rsheet-x{
+    flex:0 0 auto;width:34px;height:34px;border-radius:12px;
+    border:1.5px solid #F0E1CE;background:linear-gradient(180deg,#FFFFFF,#FBF3E7);
+    font-size:13px;font-weight:800;color:#9C8B78;display:grid;place-items:center;
+    box-shadow:0 1px 0 #F2E3CF;cursor:pointer;
+  }
+  .rsheet-x:active{transform:translateY(1px);box-shadow:none}
+  .rsheet-body{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:10px 15px 16px}
+  .rsheet-body .rmiss{padding:4px 0 2px}
+  .rs-ready{
+    display:flex;align-items:center;gap:6px;margin:6px 0 0;
+    font-size:11.5px;font-weight:800;color:#3F7A57;
+  }
+  .rs-ready b{font-size:12.5px;font-variant-numeric:tabular-nums}
+  .rs-src{margin:14px 0 0;text-align:center;font-size:11px;font-weight:700;color:#B5A492}
+  .rsheet-foot{
+    flex:0 0 auto;display:flex;gap:8px;padding:10px 15px 14px;
+    border-top:1.5px dashed #F1E4D3;background:linear-gradient(180deg,rgba(255,253,248,.5),#FFFBF3);
+  }
+  .rsbtn{
+    flex:1;min-height:46px;padding:0 10px;border-radius:15px;
+    border:1.5px solid #F0E1CE;background:linear-gradient(180deg,#FFFFFF,#FBF3E7);
+    font-size:13.5px;font-weight:800;color:#7A6A58;letter-spacing:-.02em;
+    box-shadow:0 2px 0 #EFE0CB;cursor:pointer;
+  }
+  .rsbtn.primary{flex:1.55;border-color:#F6CDB8;background:linear-gradient(180deg,#FFF7F0,#FFEBDD);color:#B85C41;box-shadow:0 2px 0 #F0C3AC}
+  .rsbtn:active{transform:translateY(2px);box-shadow:none}
+  body.sheet-open{overflow:hidden}
+
   /* ---------- 꼬리말 ---------- */
   .footer-note{
     margin:18px 0 4px;text-align:center;font-size:11.5px;font-weight:600;color:#B5A492;
@@ -709,6 +794,24 @@
   </form>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<!-- 식단표 메뉴를 눌렀을 때 올라오는 레시피 시트 -->
+<div class="rsheet" id="rsheet" aria-hidden="true">
+  <div class="rsheet-bg" data-sheet-close="1"></div>
+  <div class="rsheet-panel" role="dialog" aria-modal="true" aria-labelledby="rsheetTitle">
+    <div class="rsheet-grab" aria-hidden="true"></div>
+    <div class="rsheet-head">
+      <span class="rsheet-num" id="rsheetNum">1</span>
+      <div class="rsheet-tt"><b id="rsheetTitle">레시피</b><span id="rsheetSub"></span></div>
+      <button type="button" class="rsheet-x" id="rsheetClose" data-sheet-close="1" aria-label="레시피 닫기">✕</button>
+    </div>
+    <div class="rsheet-body" id="rsheetBody"></div>
+    <div class="rsheet-foot">
+      <button type="button" class="rsbtn primary" id="rsheetGo">🍳 추천 요리 탭에서 보기</button>
+      <button type="button" class="rsbtn" data-sheet-close="1">닫기</button>
+    </div>
+  </div>
 </div>
 
 <noscript>
@@ -1507,6 +1610,29 @@ var RECIPES = [
     }
   ];
 
+  /* 식단표 메뉴 이름 → 추천 요리 찾기 (요리 이름과 같거나 앞부분이 같으면 같은 요리로 본다) */
+  function menuKey(s) { return String(s == null ? '' : s).replace(/\s+/g, ''); }
+
+  var RECIPE_BY_TITLE = (function () {
+    var map = {};
+    RECIPES.forEach(function (r) { map[menuKey(r.title)] = r; });
+    return map;
+  })();
+
+  function recipeForMenu(name) {
+    var key = menuKey(name);
+    if (!key) return null;
+    if (RECIPE_BY_TITLE[key]) return RECIPE_BY_TITLE[key];
+    var hit = null;
+    for (var i = 0; i < RECIPES.length; i++) {
+      if (menuKey(RECIPES[i].title).indexOf(key) === 0) {
+        if (hit) return null;   /* 여러 요리에 걸리면 짐작하지 않는다 */
+        hit = RECIPES[i];
+      }
+    }
+    return hit;
+  }
+
   var TIPS = [
     "오늘(12/14 월) 저녁은 두부조림·시금치 된장국·콩나물무침 — 모두 냉장실 재료라 아침에 꺼낼 것이 없어요. 오늘 밤에 내일용 냉동 새우·굴·떡갈비를 냉장실로 옮겨 두세요",
     "단단한큰두부 800g은 12/14(월) 두부조림으로 먼저 — 남으면 두부김치에 넣고, 물에 담가 냉장 보관하기",
@@ -1524,7 +1650,13 @@ var RECIPES = [
      2. 상태 저장
      ========================================================= */
   var STORE_KEY = 'fridgeBoard.v1';
-  var DATA_REV = 31;  // 31 = 2026-12-14 08:00 화~금 아침 국 4가지(맑은 콩나물국·황태 계란국·팽이버섯 오뎅국·참치 미역국)를
+  var DATA_REV = 32;  // 32 = 2026-12-14 08:45 식단표 메뉴 → 레시피 보기 — 아침 국 버튼·저녁 메뉴 칩을 눌러
+                      //     추천 요리의 해당 레시피(재료·조리 순서·포인트·참고 채널·지금 재료 준비도)를
+                      //     아래에서 올라오는 시트로 바로 보여 주고, 시트에서 '추천 요리 탭에서 보기'로 카드를 펼쳐 이동.
+                      //     메뉴 이름과 요리 이름을 맞춰(공백 무시, 앞부분 일치) 12/14~12/20 아침 국 4·저녁 12 전부 연결,
+                      //     레시피가 없는 '저녁 없음'·'보령 귀가'는 누를 수 없는 칩으로 두고, 일요일 '유부초밥 · 곰탕 추천'을
+                      //     '유부초밥'·'곰탕' 두 칩으로 나눔(유부초밥 14번·곰탕 15번). 메뉴 데이터와 요리는 그대로.
+                      // 31 = 2026-12-14 08:00 화~금 아침 국 4가지(맑은 콩나물국·황태 계란국·팽이버섯 오뎅국·참치 미역국)를
                       //     식단표·추천 요리에 반영 — 유튜브 요리 채널(백종원·KBS Entertain 어남선생·김진옥요리가좋다) 레시피 참고,
                       //     추천 요리 37가지(10~13번이 아침 국, 그 밖에 14~37번으로 번호 밀기), 식단표에 아침 국 칸·해동에 오뎅 추가,
                       //     재료 100종(노션 12/13 밤 체크 변경 반영 — 고소한순두부 소진 삭제, 요구르트 65ml×1·맥주 500ml 6 추가),
@@ -2110,7 +2242,7 @@ var RECIPES = [
         menus: ['저녁 없음'],
         note: '보령 성주산자연휴양림 1박 2일' },
       { dow: '일', date: '12/20', iso: '2026-12-20',
-        menus: ['보령 귀가', '유부초밥 · 곰탕 추천'] }
+        menus: ['보령 귀가', '유부초밥', '곰탕'] }
     ],
     lunch: [
       { k: '🍛', t: '3분카레', n: '5개' },
@@ -2145,7 +2277,7 @@ var RECIPES = [
   function viewMeal() {
     var today = todayISO();
     var dishCount = MEALPLAN.days.reduce(function (n, d) {
-      return n + d.menus.filter(function (m) { return m !== '저녁 없음'; }).length;
+      return n + d.menus.filter(function (m) { return !!recipeForMenu(m); }).length;
     }, 0);
 
     var hero = '<section><div class="meal-hero">' +
@@ -2155,20 +2287,31 @@ var RECIPES = [
           '<span class="mh-badge">아침 국 4 반영</span>' +
         '</div>' +
         '<p class="mh-note">' + esc(MEALPLAN.intro) + '</p>' +
+        '<p class="mh-hint"><span aria-hidden="true">👆</span>메뉴를 누르면 그 레시피가 열려요</p>' +
       '</div></section>';
 
     var days = MEALPLAN.days.map(function (d) {
       var wknd = d.dow === '토' || d.dow === '일';
       var isToday = d.iso === today;
+      var soupR = d.soup ? recipeForMenu(d.soup) : null;
+      var soupHtml = !d.soup ? '' : (soupR
+        ? '<button type="button" class="dprep soup" data-recipe-open="' + soupR.num + '" aria-label="' + esc(d.soup) + ' 레시피 보기">' +
+            '<i aria-hidden="true">🥣</i>아침 국 · ' + esc(d.soup) + ' <i class="mgo" aria-hidden="true">›</i></button>'
+        : '<p class="dprep soup"><i aria-hidden="true">🥣</i>아침 국 · ' + esc(d.soup) + '</p>');
       return '<article class="day-card' + (wknd ? ' wknd' : '') + (isToday ? ' today' : '') + '">' +
         '<div class="dleft"><span class="dow-b">' + esc(d.dow) + '</span>' +
           '<span class="ddate">' + esc(d.date) + '</span>' +
           (isToday ? '<em class="tchip">오늘</em>' : '') +
         '</div>' +
         '<div class="dbody">' +
-          (d.soup ? '<p class="dprep soup"><i aria-hidden="true">🥣</i>아침 국 · ' + esc(d.soup) + '</p>' : '') +
+        soupHtml +
         '<div class="dmenus">' +
-          d.menus.map(function (m) { return '<span>' + esc(m) + '</span>'; }).join('') +
+          d.menus.map(function (m) {
+            var r = recipeForMenu(m);
+            if (!r) return '<span>' + esc(m) + '</span>';
+            return '<button type="button" class="mchip" data-recipe-open="' + r.num + '" aria-label="' + esc(m) + ' 레시피 보기">' +
+              esc(m) + ' <i class="mgo" aria-hidden="true">›</i></button>';
+          }).join('') +
         '</div>' +
         (d.prep ? '<p class="dprep"><i aria-hidden="true">🧊</i>' + esc(d.prep) + '</p>' : '') +
         (d.note ? '<p class="dprep"><i aria-hidden="true">📅</i>' + esc(d.note) + '</p>' : '') +
@@ -2191,7 +2334,7 @@ var RECIPES = [
 
     return hero +
       '<section><div class="sect-h"><h2>🍽️ 요일별 아침 국 · 저녁</h2>' +
-        '<span style="font-size:11.5px;font-weight:800;color:#A79C92">아침 국 4끼 + 저녁 4끼</span></div>' +
+        '<span style="font-size:11.5px;font-weight:800;color:#A79C92">아침 국 4끼 + 저녁 4끼 · 눌러서 레시피</span></div>' +
         '<div class="day-list">' + days + '</div></section>' +
 
       '<section><div class="sect-h"><h2>🍜 주중 점심·비상식</h2></div>' + rows(MEALPLAN.lunch) + '</section>' +
@@ -2328,6 +2471,74 @@ var RECIPES = [
   }
 
   /* =========================================================
+     6-1. 레시피 시트 — 식단표 메뉴를 누르면 바로 띄운다
+     ========================================================= */
+  var sheetEl, sheetNumEl, sheetTitleEl, sheetSubEl, sheetBodyEl, sheetGoEl, sheetTrigger = null;
+
+  function recipeByNum(num) {
+    for (var i = 0; i < RECIPES.length; i++) {
+      if (String(RECIPES[i].num) === String(num)) return RECIPES[i];
+    }
+    return null;
+  }
+
+  function openRecipeSheet(num, trigger) {
+    var r = recipeByNum(num);
+    if (!r || !sheetEl) return;
+
+    var m = readiness(r);
+    var mats = r.mats.map(function (mt) {
+      return '<div class="mat">' + (r.mats.length > 1 && mt.label ? '<span class="mlabel">' + esc(mt.label) + '</span>' : '') +
+        '<p>' + esc(mt.text) + '</p></div>';
+    }).join('');
+    var steps = r.steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('');
+    var miss = m.missing.length
+      ? '<div class="rmiss">' + m.missing.map(function (name) {
+          return '<span class="chip">' + esc(name) + ' 없음</span>';
+        }).join('') + '</div>'
+      : '<div class="rmiss"><span class="chip ok">✓ 재료 모두 있어요</span></div>';
+
+    sheetNumEl.textContent = r.num;
+    sheetTitleEl.textContent = r.title;
+    sheetSubEl.textContent = r.sub;
+    sheetBodyEl.innerHTML =
+      '<p class="rs-ready">지금 재료로 <b>' + m.pct + '%</b> 준비</p>' +
+      miss +
+      '<div class="rblock"><h4>🧺 재료</h4>' + mats + '</div>' +
+      '<div class="rblock"><h4>👩‍🍳 조리 순서</h4><ol class="steps">' + steps + '</ol></div>' +
+      '<div class="point"><span aria-hidden="true">💡</span><p>' + esc(r.point) + '</p></div>' +
+      '<p class="rs-src">추천 요리 ' + r.num + '번 · ' + esc(r.title) + '</p>';
+    sheetGoEl.setAttribute('data-go-recipe', r.num);
+
+    sheetTrigger = trigger || null;
+    sheetBodyEl.scrollTop = 0;
+    sheetEl.classList.add('show');
+    sheetEl.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('sheet-open');
+    var x = document.getElementById('rsheetClose');
+    if (x) x.focus();
+  }
+
+  function closeRecipeSheet(restoreFocus) {
+    if (!sheetEl || !sheetEl.classList.contains('show')) return;
+    sheetEl.classList.remove('show');
+    document.body.classList.remove('sheet-open');
+    if (restoreFocus !== false && sheetTrigger && sheetTrigger.focus) sheetTrigger.focus();
+    sheetTrigger = null;
+    sheetEl.setAttribute('aria-hidden', 'true');
+  }
+
+  /* 시트에서 '추천 요리 탭에서 보기' — 카드를 펼쳐 그 위치로 이동 */
+  function goToRecipeInCook(num) {
+    closeRecipeSheet(false);
+    tab = 'cook';
+    expanded[num] = true;
+    render();
+    var card = view.querySelector('[data-recipe="' + num + '"]');
+    if (card) card.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  }
+
+  /* =========================================================
      7. 이벤트
      ========================================================= */
   function init() {
@@ -2339,6 +2550,12 @@ var RECIPES = [
     addZone = document.getElementById('addZone');
     addName = document.getElementById('addName');
     toastEl = document.getElementById('toast');
+    sheetEl = document.getElementById('rsheet');
+    sheetNumEl = document.getElementById('rsheetNum');
+    sheetTitleEl = document.getElementById('rsheetTitle');
+    sheetSubEl = document.getElementById('rsheetSub');
+    sheetBodyEl = document.getElementById('rsheetBody');
+    sheetGoEl = document.getElementById('rsheetGo');
 
     load();
     buildTabs();
@@ -2354,6 +2571,11 @@ var RECIPES = [
     });
 
     view.addEventListener('click', function (e) {
+      var open = e.target.closest('[data-recipe-open]');
+      if (open) {
+        openRecipeSheet(open.getAttribute('data-recipe-open'), open);
+        return;
+      }
       var goto = e.target.closest('[data-goto]');
       if (goto) {
         tab = goto.getAttribute('data-goto');
@@ -2400,6 +2622,20 @@ var RECIPES = [
       var zone = tab !== 'all' && zoneById(tab) ? tab : addZone.value;
       addItem(zone, addName.value);
     });
+
+    /* 레시피 시트 — 바깥을 누르거나 닫기·Esc 로 닫기 */
+    if (sheetEl) {
+      sheetEl.addEventListener('click', function (e) {
+        var close = e.target.closest('[data-sheet-close]');
+        if (close) { closeRecipeSheet(); return; }
+        var go = e.target.closest('[data-go-recipe]');
+        if (go) { goToRecipeInCook(go.getAttribute('data-go-recipe')); return; }
+      });
+      document.addEventListener('keydown', function (e) {
+        if (!sheetEl.classList.contains('show')) return;
+        if (e.key === 'Escape' || e.key === 'Esc') { e.preventDefault(); closeRecipeSheet(); }
+      });
+    }
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
