@@ -1656,6 +1656,7 @@ var RECIPES = [
                       //     메뉴 이름과 요리 이름을 맞춰(공백 무시, 앞부분 일치) 12/14~12/20 아침 국 4·저녁 12 전부 연결,
                       //     레시피가 없는 '저녁 없음'·'보령 귀가'는 누를 수 없는 칩으로 두고, 일요일 '유부초밥 · 곰탕 추천'을
                       //     '유부초밥'·'곰탕' 두 칩으로 나눔(유부초밥 14번·곰탕 15번). 메뉴 데이터와 요리는 그대로.
+                      //     메뉴 이름과 요리 이름이 어긋나게 적혀도(예: 한 칸에 'A · B 추천') 칸을 나눠 매칭되게 함.
                       // 31 = 2026-12-14 08:00 화~금 아침 국 4가지(맑은 콩나물국·황태 계란국·팽이버섯 오뎅국·참치 미역국)를
                       //     식단표·추천 요리에 반영 — 유튜브 요리 채널(백종원·KBS Entertain 어남선생·김진옥요리가좋다) 레시피 참고,
                       //     추천 요리 37가지(10~13번이 아침 국, 그 밖에 14~37번으로 번호 밀기), 식단표에 아침 국 칸·해동에 오뎅 추가,
@@ -2274,10 +2275,20 @@ var RECIPES = [
     return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
   }
 
+  /* 한 칸에 '유부초밥 · 곰탕 추천'처럼 여러 메뉴가 적혀도 각각 따로 열리게 나누다 */
+  function menuParts(menu) {
+    var parts = String(menu == null ? '' : menu).split('·').map(function (s) {
+      return s.replace(/\s*추천\s*$/, '').trim();
+    }).filter(Boolean);
+    return parts.length ? parts : [String(menu == null ? '' : menu)];
+  }
+
   function viewMeal() {
     var today = todayISO();
     var dishCount = MEALPLAN.days.reduce(function (n, d) {
-      return n + d.menus.filter(function (m) { return !!recipeForMenu(m); }).length;
+      return n + d.menus.reduce(function (c, m) {
+        return c + menuParts(m).filter(function (p) { return !!recipeForMenu(p); }).length;
+      }, 0);
     }, 0);
 
     var hero = '<section><div class="meal-hero">' +
@@ -2307,10 +2318,12 @@ var RECIPES = [
         soupHtml +
         '<div class="dmenus">' +
           d.menus.map(function (m) {
-            var r = recipeForMenu(m);
-            if (!r) return '<span>' + esc(m) + '</span>';
-            return '<button type="button" class="mchip" data-recipe-open="' + r.num + '" aria-label="' + esc(m) + ' 레시피 보기">' +
-              esc(m) + ' <i class="mgo" aria-hidden="true">›</i></button>';
+            return menuParts(m).map(function (p) {
+              var r = recipeForMenu(p);
+              if (!r) return '<span>' + esc(p) + '</span>';
+              return '<button type="button" class="mchip" data-recipe-open="' + r.num + '" aria-label="' + esc(p) + ' 레시피 보기">' +
+                esc(p) + ' <i class="mgo" aria-hidden="true">›</i></button>';
+            }).join('');
           }).join('') +
         '</div>' +
         (d.prep ? '<p class="dprep"><i aria-hidden="true">🧊</i>' + esc(d.prep) + '</p>' : '') +
