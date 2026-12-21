@@ -1703,7 +1703,7 @@ var RECIPES = [
      2. 상태 저장
      ========================================================= */
   var STORE_KEY = 'fridgeBoard.v1';
-  var DATA_REV = 43;  // 42 = 2026-12-21 정연 님 확정 반영 — 12/21(월)~12/27(일) 저녁 7끼 식단표 + 아침 국 4가지(참치 미역국·얼린 육수 만둣국·곰탕·감자 계란국), 39번 감자 계란국 레시피 추가.
+  var DATA_REV = 44;  // 42 = 2026-12-21 정연 님 확정 반영 — 12/21(월)~12/27(일) 저녁 7끼 식단표 + 아침 국 4가지(참치 미역국·얼린 육수 만둣국·곰탕·감자 계란국), 39번 감자 계란국 레시피 추가.
                       //  // 41 = 2026-12-20 22:00 노션 기준 동기화 — 정연 님 12/20 19:59 수정 반영.
                       //     소진 삭제 3종(시금치(남해초) 1/2·단단한큰두부 800g 1/4·김자반), 중복 정리(듀오안 오리지널 10개입),
                       //     추가 1종(김치냉장고 삼겹살(수육용)), 이동(삼호 부산어묵 골드 냉장→냉동), 유통기한 표기(동원 도이치 비엔나 2027.01.05).
@@ -2330,7 +2330,7 @@ var RECIPES = [
         prep: '12/23 밤 · 냉동 새우·떡갈비 냉장 해동 (목요일용)' },
       { dow: '목', date: '12/24', iso: '2026-12-24',
         soup: '감자 계란국',
-        menus: ['새우·양파 파스타', '올리브·케이퍼', '떡갈비 구이'],
+        menus: ['새우·양파 파스타', '올리브·케이퍼 오일 파스타', '떡갈비 구이'],
         prep: '12/24 밤 · 냉동 절단 닭·능이버섯 냉장 해동 (금요일용)' },
       { dow: '금', date: '12/25', iso: '2026-12-25',
         menus: ['능이 닭백숙', '총각김치'],
@@ -2372,12 +2372,15 @@ var RECIPES = [
     return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
   }
 
-  /* 한 칸에 '유부초밥 · 곰탕 추천'처럼 여러 메뉴가 적혀도 각각 따로 열리게 나누다 */
+  /* 한 칸에 '유부초밥 · 곰탕 추천'처럼 여러 메뉴가 적혀도 각각 따로 열리게 나누되,
+     '새우·양파 파스타'처럼 메뉴 이름 자체에 중점이 들어간 건 쪼개지 않는다 */
   function menuParts(menu) {
-    var parts = String(menu == null ? '' : menu).split('·').map(function (s) {
+    var raw = String(menu == null ? '' : menu).replace(/\s*추천\s*$/, '').trim();
+    if (recipeForMenu(raw)) return [raw];
+    var parts = raw.split(/\s+·\s+/).map(function (s) {
       return s.replace(/\s*추천\s*$/, '').trim();
     }).filter(Boolean);
-    return parts.length ? parts : [String(menu == null ? '' : menu)];
+    return parts.length ? parts : [raw];
   }
 
   function viewMeal() {
