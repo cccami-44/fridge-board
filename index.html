@@ -278,7 +278,7 @@
   .rowmain{
     flex:1;min-width:0;width:100%;display:flex;flex-direction:column;align-items:stretch;gap:1px;
     padding:7px 8px 6px 8px;
-    background:none;border:0;text-align:left;cursor:pointer;
+    background:none;border:0;text-align:center;cursor:pointer;
   }
   .rowmain:active{opacity:.66}
   .thead{display:flex;align-items:center;min-height:18px;width:100%}
@@ -296,16 +296,16 @@
   }
   .item.have .check svg{opacity:1;transform:scale(1) rotate(0)}
   .item.out .check{border-style:dashed;border-color:#DCC9B5;background:#FFFCF6}
-  .ttext{display:block;min-width:0;line-height:1.32;word-break:keep-all;overflow-wrap:anywhere}
+  .ttext{display:block;min-width:0;line-height:1.32;word-break:keep-all;overflow-wrap:anywhere;text-align:center}
   .tname{font-size:12px;font-weight:700;color:#332D28;letter-spacing:-.02em}
   .tunit{font-size:10px;font-weight:700;color:#9E8E7C;margin-left:3px;white-space:nowrap;letter-spacing:0;font-variant-numeric:tabular-nums}
-  .texp{display:block;margin-top:auto;padding-top:1px;font-size:10px;font-weight:700;color:#B6A796;line-height:1.2;letter-spacing:0;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .texp{display:block;margin-top:auto;padding-top:1px;font-size:10px;font-weight:700;color:#B6A796;line-height:1.2;letter-spacing:0;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:left}
   .texp.soon{color:#C7843A}
   .texp.urgent{color:#C0563C}
   .item.out .tname{color:#AC9F92;text-decoration:line-through;text-decoration-color:#D6C3B0;text-decoration-thickness:1.5px}
   .item.out .tunit,.item.out .texp{color:#C5B8A9}
   .del{
-    position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;border:0;background:none;
+    position:absolute;top:6px;right:6.5px;width:20px;height:20px;border-radius:50%;border:0;background:none;
     color:#D3C3B1;display:grid;place-items:center;cursor:pointer;
   }
   .del svg{width:9px;height:9px}
@@ -2255,7 +2255,8 @@ var RECIPES = [
      2. 상태 저장
      ========================================================= */
   var STORE_KEY = 'fridgeBoard.v1';
-  var DATA_REV = 49;  // 49 = 2026-12-26 3열 간소화 개편 — 재료를 한 줄에 3개 타일로, 회사이름·용량 제거, 단위(무게·개·팩)는 이름 옆·유통기한은 아래 작은 글씨.
+  var DATA_REV = 50;  // 50 = 2026-12-26 타일 글자 가운데 정렬 — 재료명+단위(g·개·팩)만 가운데 정렬, 유통기한(~M/D)은 왼쪽 정렬 그대로, 체크·× 좌우 대칭 정리.
+                      // 49 = 2026-12-26 3열 간소화 개편 — 재료를 한 줄에 3개 타일로, 회사이름·용량 제거, 단위(무게·개·팩)는 이름 옆·유통기한은 아래 작은 글씨.
                       //    12-26 15:42 노션 기준 보유 110종(냉장실 36·냉동고 34·김치냉장고 13·실온 27): 팽이버섯 1·등갈비·호박(소분) 삭제, 단무지(~2027.05.15) 2팩 추가, 대파 1단·청양고추 이름 갱신.
                       // 48 = 2026-12-24 밤 노션 기준 동기화 — 오레오쿠키 화이트크림 소진 삭제(보유 111종), 추천 15번 초코파이 트리·46번 립바베큐 최신 레시피.
                       // 47 = 2026-12-24 냉장실 🍱 반찬·간편식에 '삼진어묵 순살바 야채맛 80g (소비기한 2027.01.14)' 추가 → 보유 112종(냉장실 35·냉동고 36·김치냉장고 13·실온 28, 소진 0).
