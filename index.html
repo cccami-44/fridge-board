@@ -259,48 +259,56 @@
     padding:1px 7px;line-height:1.5;font-variant-numeric:tabular-nums;
   }
   .list-card{
-    display:flex;flex-direction:column;gap:5px;
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;align-items:stretch;
     background:none;border:0;box-shadow:none;overflow:visible;border-radius:0;
   }
   .item{
-    display:flex;align-items:center;padding:0 4px 0 10px;min-height:48px;
-    border-radius:16px;
+    position:relative;display:flex;min-width:0;min-height:54px;
+    border-radius:15px;
     background:linear-gradient(180deg,#FFFFFF,#FFFDF8);
     border:1.5px solid #F5EADC;
     box-shadow:0 2px 0 rgba(205,178,145,.15);
     transition:background .15s ease,border-color .15s ease,transform .12s ease;
   }
-  .item:active{transform:scale(.995)}
+  .item:active{transform:scale(.99)}
   .item.out{
     background:linear-gradient(180deg,#FDF8F2,#FBF1E7);
     border-color:#F0E2D1;border-style:dashed;box-shadow:none;
   }
   .rowmain{
-    flex:1;display:flex;align-items:center;gap:10px;min-height:46px;padding:4px 0;
-    background:none;border:0;text-align:left;cursor:pointer;min-width:0;
+    flex:1;min-width:0;width:100%;display:flex;flex-direction:column;align-items:stretch;gap:1px;
+    padding:7px 8px 6px 8px;
+    background:none;border:0;text-align:left;cursor:pointer;
   }
   .rowmain:active{opacity:.66}
+  .thead{display:flex;align-items:center;min-height:18px;width:100%}
   .check{
-    flex:0 0 auto;width:25px;height:25px;border-radius:9px;
-    border:2px solid #E5D6C5;background:#FFFDF9;display:grid;place-items:center;
+    flex:0 0 auto;width:17px;height:17px;border-radius:6px;
+    border:1.6px solid #E5D6C5;background:#FFFDF9;display:grid;place-items:center;
     box-shadow:inset 0 1px 2px rgba(180,150,115,.14);
     transition:background .16s ease,border-color .16s ease,transform .16s ease,box-shadow .16s ease;
   }
-  .check svg{opacity:0;transform:scale(.5) rotate(-12deg);transition:opacity .16s ease,transform .16s ease;stroke:#fff}
+  .check svg{width:11px;height:11px;opacity:0;transform:scale(.5) rotate(-12deg);transition:opacity .16s ease,transform .16s ease;stroke:#fff}
   .item.have .check{
     background:linear-gradient(160deg,#8AE0C4,#4FBE86);
     border-color:#46B37E;
-    box-shadow:0 2px 0 #3E9E6D, inset 0 1px 0 rgba(255,255,255,.5);
+    box-shadow:0 1px 0 #3E9E6D, inset 0 1px 0 rgba(255,255,255,.5);
   }
   .item.have .check svg{opacity:1;transform:scale(1) rotate(0)}
   .item.out .check{border-style:dashed;border-color:#DCC9B5;background:#FFFCF6}
-  .item.out .name{color:#AC9F92;text-decoration:line-through;text-decoration-color:#D6C3B0;text-decoration-thickness:1.6px}
-  .name{font-size:14.5px;font-weight:600;color:#332D28;min-width:0;word-break:keep-all;overflow-wrap:anywhere;letter-spacing:-.02em}
+  .ttext{display:block;min-width:0;line-height:1.32;word-break:keep-all;overflow-wrap:anywhere}
+  .tname{font-size:12px;font-weight:700;color:#332D28;letter-spacing:-.02em}
+  .tunit{font-size:10px;font-weight:700;color:#9E8E7C;margin-left:3px;white-space:nowrap;letter-spacing:0;font-variant-numeric:tabular-nums}
+  .texp{display:block;margin-top:auto;padding-top:1px;font-size:10px;font-weight:700;color:#B6A796;line-height:1.2;letter-spacing:0;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .texp.soon{color:#C7843A}
+  .texp.urgent{color:#C0563C}
+  .item.out .tname{color:#AC9F92;text-decoration:line-through;text-decoration-color:#D6C3B0;text-decoration-thickness:1.5px}
+  .item.out .tunit,.item.out .texp{color:#C5B8A9}
   .del{
-    flex:0 0 auto;width:36px;height:36px;border-radius:50%;border:0;background:none;
-    color:#CBBAA6;display:grid;place-items:center;cursor:pointer;
+    position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;border:0;background:none;
+    color:#D3C3B1;display:grid;place-items:center;cursor:pointer;
   }
-  .del svg{width:12px;height:12px}
+  .del svg{width:9px;height:9px}
   .del:active{background:#FBEFE4;color:#BE6449}
 
   /* ---------- 구역 헤더 ---------- */
@@ -823,7 +831,7 @@
   'use strict';
 
   /* =========================================================
-     1. 기본 데이터 — 노션 「🧊 우리 집 냉장고 보드」 (2026-12-16 기준)
+     1. 기본 데이터 — 노션 「🧊 우리 집 냉장고 보드」 (2026-12-26 15:42 KST 기준)
      ========================================================= */
   var ZONES = [
     { id: 'fridge',  label: '냉장실',       emoji: '🧊', color: 'var(--z-fridge)',  hex: '#6FCDBC' },
@@ -834,236 +842,170 @@
 
   var BASE = [
     { zone: 'fridge', group: '🥗 채소·버섯', items: [
-,
-
-      ['daepa',     '대파 1.5단 (기존 1/2 + 12/24 1단)'],
-      ['jjokpa',    '쪽파 1/2'],
-      ['yangpa',    '양파'],
-      ['danggeun',  '당근'],
-      ['bomdong',   '봄동 1포기'],
-      ['paengi',    '팽이버섯 1'],
+      ['daepa', '대파', '1개'],
+      ['jjokpa', '쪽파', '1/2개'],
+      ['yangpa', '양파'],
+      ['danggeun', '당근'],
+      ['bomdong', '봄동', '1개'],
       ['mumallaengi', '무말랭이'],
-      ['kongnamul', '아삭 웰빙 콩나물 300g (소비기한 2027.01.03)'],
-      ['sigeumchi', '시금치 1봉 (국내산, 2026.12.23 출하)'],
-      ['naengi',    '냉이 170g (국내산, 2026.12.24 출하)'],
-      ['auguk',     '아욱 200g (국내산, 2026.12.23 출하)'],
-      ['kkanmaneul', '깐마늘 250g'],
-      ['cheongyang', '청양고추 (기존 + 12/24 추가)']
+      ['kongnamul', '콩나물', '300g', '2027-01-03'],
+      ['sigeumchi', '시금치', '1팩'],
+      ['naengi', '냉이', '170g'],
+      ['auguk', '아욱', '200g'],
+      ['kkanmaneul', '깐마늘', '250g'],
+      ['cheongyang', '청양고추']
     ]},
-
     { zone: 'fridge', group: '🍎 과일', items: [
-,
-
-      ['gyul',      '귤']
+      ['gyul', '귤']
     ]},
-
     { zone: 'fridge', group: '🥚 계란·두부', items: [
-,
-
-      ['gyeran',    '계란'],
-      ['dubu',      '청정원 단단한 큰두부 800g (소비기한 2027.01.06)']
+      ['gyeran', '계란'],
+      ['dubu', '단단한 큰두부', '800g', '2027-01-06']
     ]},
-
     { zone: 'fridge', group: '🦑 젓갈·양념', items: [
-,
-
       ['nakjijeot', '낙지젓갈'],
       ['jogaejeot', '조개젓'],
-      ['jang',      '간장·고추장'],
-      ['mayo',      '마요네즈'],
-      ['sundubu_sauce', '다담 순두부 찌개 양념 5개입']
+      ['jang', '간장·고추장'],
+      ['mayo', '마요네즈'],
+      ['sundubu_sauce', '순두부 찌개 양념', '5개']
     ]},
-
     { zone: 'fridge', group: '🫒 기타·절임류', items: [
-,
-
-      ['olive',     '그린 올리브'],
-      ['caper',     '케이퍼'],
-      ['danmuji0418', '단무지 130g (반찬단지, ~2027.04.18)'],
-      ['danmuji0411', '단무지 130g (반찬단지, ~2027.04.11)'],
-      ['danmuji0515', '단무지 130g (반찬단지, ~2027.05.15)']
+      ['olive', '그린 올리브'],
+      ['caper', '케이퍼'],
+      ['danmuji0418', '단무지', '130g', '2027-04-18'],
+      ['danmuji0411', '단무지', '130g', '2027-04-11'],
+      ['danmuji0515', '단무지', '130g', '2027-05-15'],
+      ['danmuji0515b', '단무지', '130g', '2027-05-15'],
+      ['danmuji0515c', '단무지', '130g', '2027-05-15']
     ]},
-
     { zone: 'fridge', group: '🍱 반찬·간편식', items: [
-,
-
-      ['yubuchobap', '동원 새콤달콤 도톰 유부초밥 (4인분, 소비기한 2027.01.15)'],
-      ['vn_noodle', 'CJ 베트남 쌀국수(유통기한 2027.01.29)'],
-      ['bienna',    '동원 도이치 비엔나 (유통기한 2027.01.05)'],
-      ['crami',     '한성 크래미 300g×2'],
-      ['sanjin_sunsalbar', '삼진어묵 순살바 야채맛 80g (소비기한 2027.01.14)']
+      ['yubuchobap', '유부초밥', '1팩', '2027-01-15'],
+      ['vn_noodle', '베트남 쌀국수', '', '2027-01-29'],
+      ['bienna', '도이치 비엔나', '', '2027-01-05'],
+      ['crami', '크래미', '2팩'],
+      ['sanjin_sunsalbar', '순살바 야채맛', '80g', '2027-01-14']
     ]},
-
     { zone: 'fridge', group: '🐟 건어물·육수', items: [
-,
-
-      ['hwangtae',  '황태채(명태 건어포 150g)'],
+      ['hwangtae', '황태채', '150g'],
       ['gobchangkim', '곱창김']
     ]},
-
     { zone: 'fridge', group: '🍶 주류·음료', items: [
-,
-
-      ['soju',      '새로 소주 360ml × 5'],
-      ['beer',      '맥주 500ml 4']
+      ['soju', '소주', '5개'],
+      ['beer', '맥주', '4개']
     ]},
-
     { zone: 'freezer', group: '🥩 고기', items: [
-      ['samgyeop',  '삼겹살'],
-      ['daepae',    '대패삼겹살'],
-      ['deunggabi', '등갈비'],
-      ['deungppyeo', '돼지등뼈 (반)'],
-      ['dak',       '절단 닭'],
+      ['samgyeop', '삼겹살'],
+      ['daepae', '대패삼겹살'],
+      ['deungppyeo', '돼지등뼈', '1/2개'],
+      ['dak', '절단 닭'],
       ['dakttongjip', '닭똥집']
     ]},
-
     { zone: 'freezer', group: '🦐 해산물', items: [
-      ['saewoo',    '새우'],
-      ['ojingeo',   '손질 오징어'],
+      ['saewoo', '새우'],
+      ['ojingeo', '손질 오징어'],
       ['borigulbi', '보리굴비'],
-      ['gajami',    '가자미 2'],
-      ['gul',       '굴'],
-      ['ureong',    '우렁']
+      ['gajami', '가자미', '2개'],
+      ['gul', '굴'],
+      ['ureong', '우렁']
     ]},
-
     { zone: 'freezer', group: '🍢 어묵·건어물', items: [
-      ['odeng',     '오뎅'],
-      ['myeolchi',  '멸치'],
-      ['eomuk_gold', '삼호 부산어묵 골드']
+      ['odeng', '오뎅'],
+      ['myeolchi', '멸치'],
+      ['eomuk_gold', '부산어묵 골드']
     ]},
-
     { zone: 'freezer', group: '🥟 냉동식품', items: [
-      ['mandu',     '냉동만두'],
-      ['nugget',    '치킨너겟'],
+      ['mandu', '냉동만두'],
+      ['nugget', '치킨너겟'],
       ['tteokgalbi', '떡갈비'],
-      ['sundae',    '고기부추순대'],
+      ['sundae', '고기부추순대'],
       ['jumeokbap', '주먹밥']
     ]},
-
     { zone: 'freezer', group: '🎃 채소(소분)', items: [
-      ['hobak',     '호박 (소분)'],
-      ['danhobak',  '단호박'],
-      ['ssarisun',  '싸리순'],
+      ['danhobak', '단호박'],
+      ['ssarisun', '싸리순'],
       ['miyeokjulgi', '미역줄기'],
-      ['neungi',    '능이버섯']
+      ['neungi', '능이버섯']
     ]},
-
     { zone: 'freezer', group: '🌰 기타 재료', items: [
-      ['insam',     '인삼'],
-      ['daechu',    '대추'],
-      ['eunhaeng',  '은행'],
-      ['saeujeot',  '새우젓'],
-      ['garlic',    '다진마늘'],
+      ['insam', '인삼'],
+      ['daechu', '대추'],
+      ['eunhaeng', '은행'],
+      ['saeujeot', '새우젓'],
+      ['garlic', '다진마늘'],
       ['frozen_stock', '육수']
     ]},
-
     { zone: 'freezer', group: '🍱 밀키트', items: [
-      ['dogani',    '도가니탕'],
-      ['jeyuk',     '제육볶음']
+      ['dogani', '도가니탕'],
+      ['jeyuk', '제육볶음']
     ]},
-
     { zone: 'freezer', group: '🍨 디저트', items: [
-      ['bbang',     '빵'],
+      ['bbang', '빵'],
       ['ssuktteok', '쑥떡'],
-      ['icecream',  '아이스크림']
+      ['icecream', '아이스크림']
     ]},
-
     { zone: 'kimchi', group: '🥩 고기', items: [
       ['samgyeop_suyuk', '삼겹살(수육용)']
     ]},
-
     { zone: 'kimchi', group: '🥬 김치류', items: [
-,
-
       ['baechugimchi', '배추김치(포기김치)'],
       ['gatkimchi', '갓김치'],
-      ['pakimchi',  '파김치'],
-      ['yeolmu',    '열무김치'],
-      ['chonggak',  '총각김치']
+      ['pakimchi', '파김치'],
+      ['yeolmu', '열무김치'],
+      ['chonggak', '총각김치']
     ]},
-
     { zone: 'kimchi', group: '🥫 장아찌·장류', items: [
-,
-
-      ['doenjang',  '된장'],
+      ['doenjang', '된장'],
       ['garlicjjang', '마늘쫑장아찌'],
-      ['gochuji',   '고추지']
+      ['gochuji', '고추지']
     ]},
-
     { zone: 'kimchi', group: '🍚 쌀·음료·기타', items: [
-,
-
-      ['ssal',      '쌀'],
+      ['ssal', '쌀'],
       ['geomunkong', '검은콩'],
-      ['saengsu',   '생수'],
-      ['gomtang',   '곰탕 1']
+      ['saengsu', '생수'],
+      ['gomtang', '곰탕', '1개']
     ]},
-
     { zone: 'room', group: '🥔 채소·구근', items: [
-,
-
-      ['goguma',    '고구마'],
-      ['gamja',     '감자 1봉']
+      ['goguma', '고구마'],
+      ['gamja', '감자', '1팩']
     ]},
-
     { zone: 'room', group: '🥫 통조림·캔', items: [
-,
-
-      ['golbaengi', '골뱅이 1'],
-      ['chamchi',   '참치캔 6'],
-      ['richam',    '리챔 오리지널 (340g×3 + 200g×3)'],
-      ['fruitcan',  '과일통조림 1개']
+      ['golbaengi', '골뱅이', '1개'],
+      ['chamchi', '참치캔', '6개'],
+      ['richam', '리챔 오리지널', '6개'],
+      ['fruitcan', '과일통조림', '1개']
     ]},
-
     { zone: 'room', group: '🍥 김·건어물', items: [
-,
-
-      ['jomikim',   '조미김'],
+      ['jomikim', '조미김'],
       ['geonmiyeok', '건미역']
     ]},
-
     { zone: 'room', group: '🍛 간편식·레토르트', items: [
-,
-
-      ['curry3',    '3분카레 5']
+      ['curry3', '3분카레', '5개']
     ]},
-
     { zone: 'room', group: '🍅 소스·양념', items: [
-,
-
       ['spag_sauce', '스파게티 소스'],
-      ['mala_sauce', '차오차이 마라훠궈소스 125g'],
-      ['mirim',     '미림'],
-      ['mullyeot',  '물엿']
+      ['mala_sauce', '마라훠궈소스', '125g'],
+      ['mullyeot', '물엿'],
+      ['mirim', '미림']
     ]},
-
     { zone: 'room', group: '🍜 면', items: [
-,
-
       ['rice_noodle', '쌀국수'],
-      ['pasta',     '파스타면'],
-      ['guksu',     '국수'],
-      ['dangmyeon', '옛날자른당면 1/2'],
-      ['jinramen',  '진라면 약간매운맛 2개'],
-      ['yeolramen', '열라면 3'],
-      ['yukgaejang', '농심 육개장 사발면 15개 (~2027.05.05)'],
-      ['jinramen_cup', '진라면 매운맛 컵라면 3']
+      ['pasta', '파스타면'],
+      ['guksu', '국수'],
+      ['dangmyeon', '옛날자른당면', '1/2팩'],
+      ['jinramen', '진라면 약간매운맛', '2개'],
+      ['yeolramen', '열라면', '3개'],
+      ['yukgaejang', '육개장 사발면', '15개', '2027-05-05'],
+      ['jinramen_cup', '진라면 매운맛 컵라면', '3개']
     ]},
-
     { zone: 'room', group: '🌾 가루', items: [
-,
-
-      ['milgaru',   '밀가루'],
+      ['milgaru', '밀가루'],
       ['buchimgaru', '부침가루']
     ]},
-
     { zone: 'room', group: '🍪 과자·간식', items: [
-,
-
-      ['chocopie',  '초쿄파이'],
-      ['hangwa',    '한과'],
-      ['satang',    '사탕'],
-      ['yugyukpo',  '궁 전통우육포 280g']
+      ['chocopie', '초코파이'],
+      ['hangwa', '한과'],
+      ['satang', '사탕'],
+      ['yugyukpo', '전통우육포', '280g']
     ]}
   ];
 
@@ -2313,7 +2255,9 @@ var RECIPES = [
      2. 상태 저장
      ========================================================= */
   var STORE_KEY = 'fridgeBoard.v1';
-  var DATA_REV = 48;  // 48 = 2026-12-24 밤 노션 기준 동기화 — 오레오쿠키 화이트크림 소진 삭제(보유 111종: 냉장실 35·냉동고 36·김치냉장고 13·실온 27), 추천 15번 초코파이 트리·46번 립바베큐 최신 레시피, 소진 순서 12/24 목 밤 기준, 후식·간식 정리.
+  var DATA_REV = 49;  // 49 = 2026-12-26 3열 간소화 개편 — 재료를 한 줄에 3개 타일로, 회사이름·용량 제거, 단위(무게·개·팩)는 이름 옆·유통기한은 아래 작은 글씨.
+                      //    12-26 15:42 노션 기준 보유 110종(냉장실 36·냉동고 34·김치냉장고 13·실온 27): 팽이버섯 1·등갈비·호박(소분) 삭제, 단무지(~2027.05.15) 2팩 추가, 대파 1단·청양고추 이름 갱신.
+                      // 48 = 2026-12-24 밤 노션 기준 동기화 — 오레오쿠키 화이트크림 소진 삭제(보유 111종), 추천 15번 초코파이 트리·46번 립바베큐 최신 레시피.
                       // 47 = 2026-12-24 냉장실 🍱 반찬·간편식에 '삼진어묵 순살바 야채맛 80g (소비기한 2027.01.14)' 추가 → 보유 112종(냉장실 35·냉동고 36·김치냉장고 13·실온 28, 소진 0).
                       // 46 = 2026-12-24 장보기 9종 반영 — 냉이 170g·아욱 200g 신규, 아삭 웰빙 콩나물 300g·시금치 1봉·청정원 단단한 큰두부 800g 체크, 대파 1.5단·청양고추 갱신, 실온 미림·물엿 추가 → 보유 111종(소진 0).
                       //     노션 두부 메모·소진 순서(8번 소진 목록에서 콩나물·시금치·두부 제외, 1번 Fresh 채소 안내) 정리, 추천 요리 16번 우렁 된장찌개·29번 리챔 김치찌개 두부 문구 현행화.
@@ -2453,7 +2397,7 @@ var RECIPES = [
     var out = [];
     BASE.forEach(function (sec) {
       sec.items.forEach(function (pair) {
-        out.push({ id: pair[0], zone: sec.zone, group: sec.group, name: pair[1], have: pair[2] !== false, custom: false });
+        out.push({ id: pair[0], zone: sec.zone, group: sec.group, name: pair[1], unit: pair[2] || '', exp: pair[3] || '', have: true, custom: false });
       });
     });
     return out;
@@ -2474,10 +2418,10 @@ var RECIPES = [
       sec.items.forEach(function (pair) {
         var it = itemById(pair[0]);
         if (it) {
-          if (!it.custom) { it.name = pair[1]; it.zone = sec.zone; it.group = sec.group; }
+          if (!it.custom) { it.name = pair[1]; it.unit = pair[2] || ''; it.exp = pair[3] || ''; it.zone = sec.zone; it.group = sec.group; }
           return;
         }
-        state.items.push({ id: pair[0], zone: sec.zone, group: sec.group, name: pair[1], have: pair[2] !== false, custom: false });
+        state.items.push({ id: pair[0], zone: sec.zone, group: sec.group, name: pair[1], unit: pair[2] || '', exp: pair[3] || '', have: true, custom: false });
       });
     });
 
@@ -2525,6 +2469,8 @@ var RECIPES = [
           zone: it.zone,
           group: typeof it.group === 'string' && it.group ? it.group : CUSTOM_GROUP,
           name: it.name,
+          unit: typeof it.unit === 'string' ? it.unit : '',
+          exp: typeof it.exp === 'string' ? it.exp : '',
           have: it.have !== false,
           custom: !!it.custom
         };
@@ -2543,7 +2489,7 @@ var RECIPES = [
       state.savedAt = Date.now();
       localStorage.setItem(STORE_KEY, JSON.stringify({
         items: state.items.map(function (it) {
-          return { id: it.id, zone: it.zone, group: it.group, name: it.name, have: it.have, custom: !!it.custom };
+          return { id: it.id, zone: it.zone, group: it.group, name: it.name, unit: it.unit || '', exp: it.exp || '', have: it.have, custom: !!it.custom };
         }),
         savedAt: state.savedAt,
         rev: DATA_REV
@@ -2574,8 +2520,26 @@ var RECIPES = [
   /* rev 16에서 목록에서 지운 소진 재료 — 추천 요리의 '없음' 표시에 한글 이름만 남겨 둔다 */
   var GONE_NAME = {
     kkennip: '깻잎', buljokbal: '양념 불족발', kongnamul: '콩나물', hambak: '함박스테이크',
-    dongchimi: '동치미 육수', gajami: '가자미', spam: '스팸', kimjaban: '한식간장 김자반'
+    dongchimi: '동치미 육수', gajami: '가자미', spam: '스팸', kimjaban: '한식간장 김자반',
+    paengi: '팽이버섯', deunggabi: '등갈비', hobak: '호박(소분)'
   };
+  /* 유통기한(YYYY-MM-DD) → 타일 아래 작은 글씨 '~M/D' */
+  function fmtExp(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ''));
+    if (!m) return '';
+    return '~' + parseInt(m[2], 10) + '/' + parseInt(m[3], 10);
+  }
+  /* 마감 임박(3일 이내 urgent, 14일 이내 soon)은 은은한 포인트 색 */
+  function expClass(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ''));
+    if (!m) return '';
+    var now = new Date();
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var days = Math.round((new Date(+m[1], +m[2] - 1, +m[3]) - today) / 86400000);
+    if (days <= 3) return ' urgent';
+    if (days <= 14) return ' soon';
+    return '';
+  }
   function nameOf(id) {
     var it = itemById(id);
     return it ? it.name : (GONE_NAME[id] || id);
@@ -2812,10 +2776,14 @@ var RECIPES = [
       var list = groups[g];
       var gh = list.filter(function (it) { return it.have; }).length;
       var rows = list.map(function (it) {
+        var unit = it.unit ? '<span class="tunit">' + esc(it.unit) + '</span>' : '';
+        var exp = it.exp ? '<span class="texp' + expClass(it.exp) + '">' + esc(fmtExp(it.exp)) + '</span>' : '';
+        var label = it.name + (it.unit ? ' ' + it.unit : '') + (it.exp ? ' ' + fmtExp(it.exp) : '') + ' 보유 여부 바꾸기';
         return '<div class="item ' + (it.have ? 'have' : 'out') + '" data-item="' + esc(it.id) + '">' +
-          '<button type="button" class="rowmain" data-toggle="' + esc(it.id) + '" aria-pressed="' + (it.have ? 'true' : 'false') + '" aria-label="' + esc(it.name) + ' 보유 여부 바꾸기">' +
-            '<span class="check" aria-hidden="true">' + CHECK_SVG + '</span>' +
-            '<span class="name">' + esc(it.name) + '</span>' +
+          '<button type="button" class="rowmain" data-toggle="' + esc(it.id) + '" aria-pressed="' + (it.have ? 'true' : 'false') + '" aria-label="' + esc(label) + '">' +
+            '<span class="thead"><span class="check" aria-hidden="true">' + CHECK_SVG + '</span></span>' +
+            '<span class="ttext"><span class="tname">' + esc(it.name) + '</span>' + unit + '</span>' +
+            exp +
           '</button>' +
           '<button type="button" class="del" data-del="' + esc(it.id) + '" aria-label="' + esc(it.name) + ' 목록에서 삭제">' + X_SVG + '</button>' +
         '</div>';
@@ -3241,7 +3209,7 @@ var RECIPES = [
     }
 
     var id = 'c' + Date.now().toString(36) + Math.floor(Math.random() * 1000).toString(36);
-    state.items.push({ id: id, zone: zone, group: CUSTOM_GROUP, name: name, have: true, custom: true });
+    state.items.push({ id: id, zone: zone, group: CUSTOM_GROUP, name: name, unit: '', exp: '', have: true, custom: true });
     save();
     render({ keepScroll: true });
     addName.value = '';
